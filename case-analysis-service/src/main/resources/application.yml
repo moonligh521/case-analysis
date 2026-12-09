@@ -18,6 +18,11 @@ spring:
     dashscope:
       # 占位符只为让自动配置能创建客户端。真实密钥放在本地配置，不写入仓库。
       api-key: ${DASHSCOPE_API_KEY:local-startup-placeholder}
+      base-url: ${DASHSCOPE_BASE_URL:https://dashscope.aliyuncs.com}
+      compatible-base-url: ${DASHSCOPE_COMPATIBLE_BASE_URL:https://dashscope.aliyuncs.com/compatible-mode/v1}
+      chat:
+        options:
+          model: ${DASHSCOPE_CHAT_MODEL:qwen-plus}
   servlet:
     multipart:
       max-file-size: 20MB

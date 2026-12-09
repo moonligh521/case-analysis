@@ -40,7 +40,7 @@
 
 在本仓库中，Spring AI 负责分阶段生成、检索后的上下文和引用核对。MySQL 按版本保存阶段结果和报告。Redis 保存进行中的确认状态。风险提示和证据链在独立线程池里并行生成。
 
-构建从仓库根目录执行 `mvn -B verify`。正式 SQL 放在 `case-analysis-service` 的 `src/main/resources/mapper`。
+构建从仓库根目录执行 `mvn -B verify`。查询语句放在 `case-analysis-service` 的 `src/main/resources/mapper`。MySQL 表结构在 `case-analysis-service/src/main/resources/db/mysql/schema.sql`，只含结构，不含数据。
 
 ## 目录
 

@@ -12,7 +12,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.moonligh.caseanalysis.LegalAiApplication;
+import com.moonligh.caseanalysis.CaseAnalysisApplication;
 import com.moonligh.caseanalysis.domain.caseanalysis.enums.CaseAnalysisStatusEnum;
 import com.moonligh.caseanalysis.domain.caseanalysis.ledger.AnalysisElement;
 import com.moonligh.caseanalysis.domain.caseanalysis.ledger.AnalysisIssue;
@@ -64,8 +64,8 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.BeforeEach;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.boot.test.mock.mockito.MockBean;
-import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
+import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.http.MediaType;
 import org.springframework.test.util.ReflectionTestUtils;
@@ -73,7 +73,7 @@ import org.springframework.test.web.servlet.MockMvc;
 
 @AutoConfigureMockMvc
 @SpringBootTest(
-        classes = LegalAiApplication.class,
+        classes = CaseAnalysisApplication.class,
         webEnvironment = SpringBootTest.WebEnvironment.MOCK,
         properties = {
             "spring.datasource.driver-class-name=org.h2.Driver",
@@ -87,16 +87,16 @@ import org.springframework.test.web.servlet.MockMvc;
             "legal-ai.case-analysis.closure.repair-job-enabled=false"
         })
 class CaseAnalysisCasesNextStepIntegrationTest {
-    @MockBean AttachmentService attachmentService;
-    @MockBean InfraConnectivityRunner infraConnectivityRunner;
-    @MockBean DualPathLegalRagService dualPathLegalRagService;
-    @MockBean QualityGuardAgent qualityGuardAgent;
-    @MockBean P03NarrativeAgent p03NarrativeAgent;
-    @MockBean PersistentMaterialCatalog materialArtifactQuery;
-    @MockBean MaterialFactQuery materialFactQuery;
-    @MockBean P03NarrativeCacheRepository p03NarrativeCacheRepository;
-    @MockBean DemoAuthInterceptor demoAuthInterceptor;
-    @MockBean(name = CaseAnalysisPipelineConfiguration.STAGE_ASYNC_EXECUTOR)
+    @MockitoBean AttachmentService attachmentService;
+    @MockitoBean InfraConnectivityRunner infraConnectivityRunner;
+    @MockitoBean DualPathLegalRagService dualPathLegalRagService;
+    @MockitoBean QualityGuardAgent qualityGuardAgent;
+    @MockitoBean P03NarrativeAgent p03NarrativeAgent;
+    @MockitoBean PersistentMaterialCatalog materialArtifactQuery;
+    @MockitoBean MaterialFactQuery materialFactQuery;
+    @MockitoBean P03NarrativeCacheRepository p03NarrativeCacheRepository;
+    @MockitoBean DemoAuthInterceptor demoAuthInterceptor;
+    @MockitoBean(name = CaseAnalysisPipelineConfiguration.STAGE_ASYNC_EXECUTOR)
     ExecutorService stageAsyncExecutor;
     @Autowired OrganizeStage organizeStage;
     @Autowired DisputeStage disputeStage;

@@ -96,8 +96,8 @@ public class CaseAnalysisLlmRunner {
             }
             CaseAnalysisInvocationLog.llmStart(
                     nodeCode, model, causeCode, userPayload.length(), userPayload, hasTools);
-            String modelName = StringUtils.hasText(modelCatalog.currentModelName())
-                    ? modelCatalog.currentModelName() : model;
+            String configuredName = modelCatalog.currentModelName();
+            String modelName = StringUtils.hasText(configuredName) ? configuredName : "";
             ModelCallOptions base = options == null ? ModelCallOptions.defaults() : options;
             Long modelId = promptCatalog.modelId(nodeCode, causeCode, causeName);
             List<Object> tools = hasTools ? Arrays.asList(toolObjects) : List.of();

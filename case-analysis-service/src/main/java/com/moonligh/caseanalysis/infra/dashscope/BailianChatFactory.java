@@ -10,12 +10,16 @@ import com.moonligh.caseanalysis.infra.dashscope.ModelEndpointResolver.Endpoint;
 import com.moonligh.caseanalysis.infra.llmusage.LlmUsageAdvisor;
 import com.moonligh.caseanalysis.infra.llmusage.LlmUsageRecorder;
 import com.openai.client.OpenAIClient;
+import com.openai.client.OpenAIClientAsync;
+import com.openai.client.OpenAIClientAsyncImpl;
 import com.openai.client.OpenAIClientImpl;
 import com.openai.core.ClientOptions;
+import com.openai.credential.BearerTokenCredential;
 import lombok.RequiredArgsConstructor;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.openai.OpenAiChatModel;
 import org.springframework.ai.openai.OpenAiChatOptions;
+import org.springframework.ai.openai.http.okhttp.SpringAiOpenAiHttpClient;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 import org.springframework.util.StringUtils;
@@ -81,15 +85,23 @@ public class BailianChatFactory {
         if (!StringUtils.hasText(ep.chatBaseUrl())) {
             throw new IllegalStateException(ep.dashscope() ? "百炼 compatibleBaseUrl 未配置" : "直连 Base URL 未配置");
         }
+        String chatBase = ep.chatBaseUrl();
+        if (!chatBase.endsWith("/v1")) {
+            chatBase = chatBase + "/v1";
+        }
         ClientOptions.Builder clientOptions = new ClientOptions.Builder()
-                .baseUrl(ep.chatBaseUrl())
-                .apiKey(ep.apiKey());
+                .httpClient(SpringAiOpenAiHttpClient.builder().build())
+                .baseUrl(chatBase)
+                .credential(BearerTokenCredential.create(ep.apiKey()));
         if (ep.dashscope() && StringUtils.hasText(ep.workspaceId())) {
             clientOptions.putHeader(DashScopeApiConstants.HEADER_WORK_SPACE_ID, ep.workspaceId());
         }
-        OpenAIClient openAiClient = new OpenAIClientImpl(clientOptions.build());
+        ClientOptions options = clientOptions.build();
+        OpenAIClient openAiClient = new OpenAIClientImpl(options);
+        OpenAIClientAsync openAiClientAsync = new OpenAIClientAsyncImpl(options);
         OpenAiChatModel chatModel = OpenAiChatModel.builder()
                 .openAiClient(openAiClient)
+                .openAiClientAsync(openAiClientAsync)
                 .options(OpenAiChatOptions.builder().model(model).temperature(0.0).build())
                 .build();
         // advisor 逐客户端新建：环节/通道/模型名在构造时定死，复用实例会把明细记到别的环节上。
