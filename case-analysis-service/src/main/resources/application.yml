@@ -1,0 +1,67 @@
+server:
+  port: 18094
+
+spring:
+  application:
+    name: case-analysis
+  config:
+    import:
+      - optional:file:./config/application-local.yml
+      - optional:file:../config/application-local.yml
+      - optional:file:../../config/application-local.yml
+  datasource:
+    url: jdbc:mysql://127.0.0.1:3306/case_analysis?useSSL=false&allowPublicKeyRetrieval=true&characterEncoding=utf8&useUnicode=true&serverTimezone=Asia/Shanghai
+    username: root
+    password: your_password
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  ai:
+    dashscope:
+      # 占位符只为让自动配置能创建客户端。真实密钥放在本地配置，不写入仓库。
+      api-key: ${DASHSCOPE_API_KEY:local-startup-placeholder}
+  servlet:
+    multipart:
+      max-file-size: 20MB
+      max-request-size: 25MB
+
+mybatis:
+  mapper-locations: classpath:mapper/**/*.xml
+  configuration:
+    map-underscore-to-camel-case: true
+    arg-name-based-constructor-auto-mapping: true
+    jdbc-type-for-null: "NULL"
+
+consult:
+  auth:
+    jwt-secret: consult-dev-jwt-secret-key-32bytes!
+    jwt-ttl-hours: 168
+    internal-token: consult-internal
+    open-paths:
+      - /actuator/health
+      - /actuator/health/liveness
+      - /actuator/health/readiness
+    open-path-prefixes: []
+    staff-only-prefixes: []
+
+case-analysis:
+  display-name: case-analysis
+
+legal-ai:
+  demo-auth:
+    account: ${CASE_DEMO_ACCOUNT:}
+    password: ${CASE_DEMO_PASSWORD:}
+  vector:
+    source: yml
+    milvus:
+      host: 154.8.236.238
+      port: 19530
+  minio:
+    endpoint: http://154.8.236.238:9000
+    access-key: ${MINIO_ACCESS_KEY:unset}
+    secret-key: ${MINIO_SECRET_KEY:unset}
+    bucket: langfuse
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health

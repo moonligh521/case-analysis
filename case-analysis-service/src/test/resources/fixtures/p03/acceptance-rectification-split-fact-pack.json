@@ -1,0 +1,29 @@
+{
+  "fileName": "酒泉科技馆航天厅(验收单)甲方给总包方验收.pdf",
+  "facts": [
+    {
+      "factId": "p1-title",
+      "type": "TITLE",
+      "pageFrom": 1,
+      "quote": "【附件：酒泉科技馆航天厅(验收单)甲方给总包方验收.pdf｜第 1/2 页】酒泉市建设工程项目验收表"
+    },
+    {
+      "factId": "p1-r1",
+      "type": "OTHER",
+      "pageFrom": 1,
+      "quote": "部分设备资料缺失"
+    },
+    {
+      "factId": "p1-r2",
+      "type": "OTHER",
+      "pageFrom": 1,
+      "payload": {"text": "安装、使用、操作培训未进行"}
+    },
+    {
+      "factId": "p1-r3",
+      "type": "OTHER",
+      "pageFrom": 1,
+      "quote": "部分设备在使用过程中根据情况进一步优化"
+    }
+  ]
+}

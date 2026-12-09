@@ -1,0 +1,7 @@
+{
+  "code":"PREMISES","version":"1.1.0","elements":[
+    {"domain":"TORT","scenarioCode":"PREMISES","elementCode":"MANAGEMENT_DUTY","name":"场所管理义务","importance":"CRITICAL","supportKeywords":["场所管理人","管理职责","安全保障义务"],"semanticTypes":["MANAGEMENT_DUTY"],"missingQuestion":"请补充场所实际控制人、管理范围及安全管理义务。"},
+    {"domain":"TORT","scenarioCode":"PREMISES","elementCode":"DANGEROUS_CONDITION","name":"危险状态","importance":"CRITICAL","supportKeywords":["地面湿滑","设施损坏","危险状态","通道障碍"],"semanticTypes":["DANGEROUS_CONDITION"],"missingQuestion":"请补充事故时场所危险状态、持续时间及检查记录。"},
+    {"domain":"TORT","scenarioCode":"PREMISES","elementCode":"WARNING_PROTECTION","name":"警示与防护","importance":"HIGH","supportKeywords":["安全警示","防护措施","巡查记录","应急处置"],"semanticTypes":["WARNING_PROTECTION"],"missingQuestion":"请补充警示、防护、巡查及应急处置措施。"}
+  ]
+}

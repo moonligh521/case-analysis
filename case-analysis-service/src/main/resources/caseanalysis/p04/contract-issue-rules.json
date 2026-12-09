@@ -1,0 +1,65 @@
+{
+  "catalogVersion": "2026.09.07.2",
+  "rules": [
+    {
+      "ruleId": "RULE_PRICE_PAYMENT_DUE",
+      "contractType": "GENERAL_CONTRACT",
+      "issueType": "PRICE_PAYMENT_DUE",
+      "requiredEvidence": ["付款条件成就证明", "已付款流水核销", "发票开具送达"],
+      "authorityArticleIds": ["CC-626", "CC-628"],
+      "conclusionGuards": ["UNPROVEN_CONDITION_NOT_DUE", "NO_FULL_SUPPORT_WITHOUT_PROOF"],
+      "ruleVersion": "1",
+      "enabled": true
+    },
+    {
+      "ruleId": "RULE_DELIVERY_ACCEPTANCE",
+      "contractType": "GENERAL_CONTRACT",
+      "issueType": "DELIVERY_ACCEPTANCE",
+      "requiredEvidence": ["验收层级材料", "终验报告", "验收与本合同关联"],
+      "authorityArticleIds": ["CC-577", "CC-626"],
+      "conclusionGuards": ["NO_INITIAL_AS_FINAL", "NO_RELATED_PROJECT_AS_CONTRACT_FINAL"],
+      "ruleVersion": "1",
+      "enabled": true
+    },
+    {
+      "ruleId": "RULE_THIRD_PARTY_PAYMENT",
+      "contractType": "GENERAL_CONTRACT",
+      "issueType": "THIRD_PARTY_PAYMENT_CONDITION",
+      "requiredEvidence": ["第三方回款条款", "项目方付款凭证", "条款性质审查"],
+      "authorityArticleIds": ["CC-626", "CC-577"],
+      "conclusionGuards": ["THIRD_PARTY_CONDITION_NOT_AUTO_WAIVER"],
+      "ruleVersion": "2",
+      "enabled": true
+    },
+    {
+      "ruleId": "RULE_WARRANTY_RETENTION",
+      "contractType": "GENERAL_CONTRACT",
+      "issueType": "WARRANTY_RETENTION",
+      "requiredEvidence": ["质保起算事件", "质保届满", "质量异议闭环"],
+      "authorityArticleIds": ["CC-577", "CC-628"],
+      "conclusionGuards": ["WARRANTY_NOT_DUE_WITHOUT_START_EVENT"],
+      "ruleVersion": "1",
+      "enabled": true
+    },
+    {
+      "ruleId": "RULE_QUALITY_DEFECT",
+      "contractType": "GENERAL_CONTRACT",
+      "issueType": "QUALITY_DEFECT",
+      "requiredEvidence": ["缺陷内容", "整改完成", "质量异议通知"],
+      "authorityArticleIds": ["CC-577", "SALE-I-24"],
+      "conclusionGuards": ["DEFECT_NOT_WAIVED_WITHOUT_PROOF"],
+      "ruleVersion": "1",
+      "enabled": true
+    },
+    {
+      "ruleId": "RULE_DEFAULT_NOTICE",
+      "contractType": "GENERAL_CONTRACT",
+      "issueType": "DEFAULT_NOTICE",
+      "requiredEvidence": ["到期证明", "催告/通知送达", "违约金或损失约定"],
+      "authorityArticleIds": ["CC-577", "SALE-I-24"],
+      "conclusionGuards": ["DEBT_ALONE_NOT_DEFAULT_NOTICE"],
+      "ruleVersion": "1",
+      "enabled": true
+    }
+  ]
+}

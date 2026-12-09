@@ -1,0 +1,12 @@
+{
+  "code":"PERSONAL_INJURY","version":"1.1.0","elements":[
+    {"domain":"TORT","scenarioCode":"PERSONAL_INJURY","elementCode":"INJURY_FACT","name":"受伤事实","importance":"CRITICAL","supportKeywords":["身体受伤","受伤部位","伤情"],"semanticTypes":["INJURY_FACT"],"missingQuestion":"请补充受伤时间、部位与初始伤情。"},
+    {"domain":"TORT","scenarioCode":"PERSONAL_INJURY","elementCode":"DIAGNOSIS_TREATMENT","name":"诊断与治疗","importance":"HIGH","supportKeywords":["诊断证明","住院记录","治疗记录"],"semanticTypes":["DIAGNOSIS_TREATMENT"],"missingQuestion":"请补充诊断、住院、手术及复诊材料。"},
+    {"domain":"TORT","scenarioCode":"PERSONAL_INJURY","elementCode":"DISABILITY","name":"伤残与后续治疗","importance":"HIGH","supportKeywords":["伤残鉴定","伤残等级","后续治疗费"],"semanticTypes":["DISABILITY"],"missingQuestion":"请补充伤残等级、鉴定意见及后续治疗依据。"},
+    {"domain":"TORT","scenarioCode":"PERSONAL_INJURY","elementCode":"MEDICAL_CAUSATION","name":"医疗因果与参与度","importance":"CRITICAL","supportKeywords":["医疗因果鉴定","参与度鉴定","伤病关系鉴定"],"semanticTypes":["MEDICAL_CAUSATION"],"missingQuestion":"请补充伤情与涉案行为之间的医疗因果或参与度依据。"},
+    {"domain":"TORT","scenarioCode":"PERSONAL_INJURY","elementCode":"MEDICAL_EXPENSE","name":"医疗费用","importance":"HIGH","supportKeywords":["医疗费票据","住院费清单","药费票据"],"semanticTypes":["MEDICAL_EXPENSE"],"missingQuestion":"请补充医疗费用票据、清单及必要性依据。"},
+    {"domain":"TORT","scenarioCode":"PERSONAL_INJURY","elementCode":"LOST_INCOME","name":"误工损失","importance":"HIGH","supportKeywords":["误工证明","收入减少","误工期"],"semanticTypes":["LOST_INCOME"],"missingQuestion":"请补充误工期、收入标准及实际减少证明。"},
+    {"domain":"TORT","scenarioCode":"PERSONAL_INJURY","elementCode":"NURSING_NUTRITION","name":"护理与营养","importance":"MEDIUM","supportKeywords":["护理期","护理费","营养期","营养费"],"semanticTypes":["NURSING_NUTRITION"],"missingQuestion":"请补充护理、营养期限及费用依据。"},
+    {"domain":"TORT","scenarioCode":"PERSONAL_INJURY","elementCode":"DEPENDENT_DEATH_EXPENSE","name":"被扶养人与死亡相关费用","importance":"MEDIUM","supportKeywords":["被扶养人","死亡赔偿金","丧葬费"],"semanticTypes":["DEPENDENT_DEATH_EXPENSE"],"missingQuestion":"如涉及死亡或扶养损失，请补充亲属关系、扶养情况及相关费用依据。"}
+  ]
+}

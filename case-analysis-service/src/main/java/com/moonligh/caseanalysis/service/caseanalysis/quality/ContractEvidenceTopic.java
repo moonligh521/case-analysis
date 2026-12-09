@@ -1,0 +1,20 @@
+package com.moonligh.caseanalysis.service.caseanalysis.quality;
+
+/** 合同通用证据主题；不同合同类型映射到同一主题空间。 */
+public enum ContractEvidenceTopic {
+    PARTY_AND_AUTHORITY,
+    CONTRACT_FORMATION,
+    SUBJECT_AND_SCOPE,
+    PRICE_AND_SETTLEMENT,
+    PAYMENT_CONDITION,
+    PAYMENT_AMOUNT_AND_FLOW,
+    PERFORMANCE_AND_DELIVERY,
+    ACCEPTANCE_AND_COMPLETION,
+    QUALITY_AND_WARRANTY,
+    CHANGE_AND_SETTLEMENT,
+    BREACH_AND_NOTICE,
+    DAMAGES_AND_EXPENSES,
+    LIMITATION_AND_JURISDICTION,
+    PROCEDURAL_METADATA,
+    OTHER
+}

@@ -1,0 +1,1183 @@
+{
+  "schemaVersion" : "1.0",
+  "caseId" : "contract-dispute-2",
+  "domain" : "CONTRACT",
+  "scenarioCodes" : [ "SALE" ],
+  "input" : {
+    "summary" : "苏州某公司与合肥某公司科普展品采购合同价款争议",
+    "analysisFocus" : "合同关系、到货验收、质保期届满及欠付价款是否具备事实依据",
+    "ourRole" : "原告",
+    "goal" : "评估采购合同欠款请求并识别证据缺口",
+    "confirmedOcr" : [ {
+      "materialId" : "contract-dispute-2-contract",
+      "fileName" : "采购合同.pdf",
+      "pages" : [ {
+        "pageNo" : 1,
+        "text" : "2022年7月11日，苏州某公司与合肥某公司签订《科普展品采购项目采购合同书》，约定：苏州某公司向对方提供科普设施设备及相关设施设备安装、调试、设备使用培训及售后服务事宜，对方分四期向原告支付合同款项共计1,452,803元，质保期为竣工验收合格之日后12个月。",
+        "status" : "SUCCESS"
+      } ]
+    }, {
+      "materialId" : "contract-dispute-2-acceptance",
+      "fileName" : "验收及欠款说明.pdf",
+      "pages" : [ {
+        "pageNo" : 1,
+        "text" : "2022年8月29日，双方确认货物到货验收完成。2023年8月29日，合同约定的质保期结束。对方尚欠款项1,016,962.1元。原因：项目方未支付。",
+        "status" : "SUCCESS"
+      } ]
+    } ]
+  },
+  "executionFixture" : {
+    "authorityHits" : [ {
+      "retrievalHitId" : "H-CONTRACT-1",
+      "authorityType" : "NORMATIVE",
+      "title" : "中华人民共和国民法典",
+      "articleOrCaseNo" : "第五百零九条",
+      "effectiveStatus" : "现行有效",
+      "textAnchor" : "当事人应当按照约定全面履行自己的义务，并应当遵循诚信原则，根据合同的性质、目的和交易习惯履行通知、协助、保密等义务。"
+    } ],
+    "p11Mutations" : [ "DROP_CONCLUSION_AUTHORITY_TOPOLOGY" ]
+  },
+  "expected" : {
+    "p01Status" : "NOT_EVALUATED",
+    "sourceAnchors" : [ {
+      "anchorId" : "fld_a807c1cbaffde13d",
+      "materialId" : "contract-dispute-2-contract",
+      "fileName" : "采购合同.pdf",
+      "pageNo" : 1,
+      "quote" : "对方分四期向原告支付合同款项共计1,452,803元，质保期为竣工验收合格之日后12"
+    }, {
+      "anchorId" : "be67fd159510968d54e21c68b5bfe41df8985ed31e309ca6",
+      "materialId" : "contract-dispute-2-contract",
+      "fileName" : "采购合同.pdf",
+      "pageNo" : 1,
+      "quote" : "培训及售后服务事宜，对方分四期向原告支付合同款项共计1,452,803元，质保期为竣工验收合格之日后12个月"
+    }, {
+      "anchorId" : "41e2a02a45fde90e8b6a135200453b2d93451d22619c04f6",
+      "materialId" : "contract-dispute-2-contract",
+      "fileName" : "采购合同.pdf",
+      "pageNo" : 1,
+      "quote" : "2022年7月11日"
+    }, {
+      "anchorId" : "fld_01b1174d3bfa35df",
+      "materialId" : "contract-dispute-2-contract",
+      "fileName" : "采购合同.pdf",
+      "pageNo" : 1,
+      "quote" : "事宜，对方分四期向原告支付合同款项共计1,452,803元，质保期为竣工验收合格之日后12个月。"
+    }, {
+      "anchorId" : "fld_b4acc96072ca793c",
+      "materialId" : "contract-dispute-2-acceptance",
+      "fileName" : "验收及欠款说明.pdf",
+      "pageNo" : 1,
+      "quote" : "同约定的质保期结束。对方尚欠款项1,016,962.1元。原因：项目方未支付。"
+    }, {
+      "anchorId" : "6bb32762e697bc80da999cc465b4c5310156b974d5fbcc35",
+      "materialId" : "contract-dispute-2-acceptance",
+      "fileName" : "验收及欠款说明.pdf",
+      "pageNo" : 1,
+      "quote" : "2022年8月29日"
+    }, {
+      "anchorId" : "bccc8e91ba62358fd8dd8fe5584aec5449b56bf1f1120028",
+      "materialId" : "contract-dispute-2-acceptance",
+      "fileName" : "验收及欠款说明.pdf",
+      "pageNo" : 1,
+      "quote" : "2023年8月29日"
+    }, {
+      "anchorId" : "fld_6fcd7385855c3956",
+      "materialId" : "contract-dispute-2-acceptance",
+      "fileName" : "验收及欠款说明.pdf",
+      "pageNo" : 1,
+      "quote" : "2022年8月29日，双方确认货物到货验收完成。2023年8月29日，合同约定"
+    } ],
+    "p02Fields" : [ {
+      "id" : "PF-AMOUNT-1",
+      "fieldType" : "AMOUNT",
+      "normalizedValue" : "1,452,803元",
+      "pageNo" : 1,
+      "fileName" : "采购合同.pdf",
+      "mustLocate" : true,
+      "presentInMaterial" : true
+    }, {
+      "id" : "PF-DATE-2",
+      "fieldType" : "DATE",
+      "normalizedValue" : "2022年7月11日",
+      "pageNo" : 1,
+      "fileName" : "采购合同.pdf",
+      "mustLocate" : true,
+      "presentInMaterial" : true
+    }, {
+      "id" : "PF-AMOUNT-3",
+      "fieldType" : "AMOUNT",
+      "normalizedValue" : "1,016,962.1元",
+      "pageNo" : 1,
+      "fileName" : "验收及欠款说明.pdf",
+      "mustLocate" : true,
+      "presentInMaterial" : true
+    }, {
+      "id" : "PF-DATE-4",
+      "fieldType" : "DATE",
+      "normalizedValue" : "2022年8月29日",
+      "pageNo" : 1,
+      "fileName" : "验收及欠款说明.pdf",
+      "mustLocate" : true,
+      "presentInMaterial" : true
+    }, {
+      "id" : "PF-DATE-5",
+      "fieldType" : "DATE",
+      "normalizedValue" : "2023年8月29日",
+      "pageNo" : 1,
+      "fileName" : "验收及欠款说明.pdf",
+      "mustLocate" : true,
+      "presentInMaterial" : true
+    } ],
+    "facts" : [ {
+      "id" : "CF-48d7b09f-ec27-300a-98f9-0a2dc9a10f0e",
+      "sessionId" : "contract-dispute-2",
+      "subject" : "CASE",
+      "predicate" : "AMOUNT",
+      "object" : "1,452,803元",
+      "time" : null,
+      "amount" : 1452803,
+      "unit" : "元",
+      "status" : "PROVEN",
+      "revision" : "1",
+      "state" : "MATERIAL_PROVEN",
+      "anchorIds" : [ "fld_a807c1cbaffde13d" ]
+    }, {
+      "id" : "CF-0894f906-6fc3-30dd-9ebc-5a49436fa61e",
+      "sessionId" : "contract-dispute-2",
+      "subject" : "CASE",
+      "predicate" : "PAYMENT",
+      "object" : "培训及售后服务事宜，对方分四期向原告支付合同款项共计1,452,803元，质保期为竣工验收合格之日后12个月",
+      "time" : null,
+      "amount" : null,
+      "unit" : null,
+      "status" : "PROVEN",
+      "revision" : "1",
+      "state" : "MATERIAL_PROVEN",
+      "anchorIds" : [ "be67fd159510968d54e21c68b5bfe41df8985ed31e309ca6" ]
+    }, {
+      "id" : "CF-f4c1a46a-dfb7-3f00-9896-5db2addfc9f6",
+      "sessionId" : "contract-dispute-2",
+      "subject" : "CASE",
+      "predicate" : "OTHER",
+      "object" : "原文日期",
+      "time" : "2022年7月11日",
+      "amount" : null,
+      "unit" : null,
+      "status" : "PROVEN",
+      "revision" : "1",
+      "state" : "MATERIAL_PROVEN",
+      "anchorIds" : [ "41e2a02a45fde90e8b6a135200453b2d93451d22619c04f6" ]
+    }, {
+      "id" : "CF-f5b4ceb4-ac68-3033-84c4-afd667230d86",
+      "sessionId" : "contract-dispute-2",
+      "subject" : "CASE",
+      "predicate" : "ACCEPTANCE",
+      "object" : "事宜，对方分四期向原告支付合同款项共计1,452,803元，质保期为竣工验收合格之日后12个月。",
+      "time" : null,
+      "amount" : null,
+      "unit" : null,
+      "status" : "PROVEN",
+      "revision" : "1",
+      "state" : "MATERIAL_PROVEN",
+      "anchorIds" : [ "fld_01b1174d3bfa35df" ]
+    }, {
+      "id" : "CF-f801609a-0828-3bf3-8b9f-e51aa6924894",
+      "sessionId" : "contract-dispute-2",
+      "subject" : "CASE",
+      "predicate" : "AMOUNT",
+      "object" : "1,016,962.1元",
+      "time" : null,
+      "amount" : 1016962.1,
+      "unit" : "元",
+      "status" : "PROVEN",
+      "revision" : "1",
+      "state" : "MATERIAL_PROVEN",
+      "anchorIds" : [ "fld_b4acc96072ca793c" ]
+    }, {
+      "id" : "CF-64cd6082-1910-39b5-9a40-745772f97257",
+      "sessionId" : "contract-dispute-2",
+      "subject" : "CASE",
+      "predicate" : "OTHER",
+      "object" : "原文日期",
+      "time" : "2022年8月29日",
+      "amount" : null,
+      "unit" : null,
+      "status" : "PROVEN",
+      "revision" : "1",
+      "state" : "MATERIAL_PROVEN",
+      "anchorIds" : [ "6bb32762e697bc80da999cc465b4c5310156b974d5fbcc35" ]
+    }, {
+      "id" : "CF-c4c39051-3203-35f5-81a3-2f2625e57500",
+      "sessionId" : "contract-dispute-2",
+      "subject" : "CASE",
+      "predicate" : "OTHER",
+      "object" : "原文日期",
+      "time" : "2023年8月29日",
+      "amount" : null,
+      "unit" : null,
+      "status" : "PROVEN",
+      "revision" : "1",
+      "state" : "MATERIAL_PROVEN",
+      "anchorIds" : [ "bccc8e91ba62358fd8dd8fe5584aec5449b56bf1f1120028" ]
+    }, {
+      "id" : "CF-45962df7-dcdd-39a6-9b81-46912c59cf8c",
+      "sessionId" : "contract-dispute-2",
+      "subject" : "CASE",
+      "predicate" : "ACCEPTANCE",
+      "object" : "2022年8月29日，双方确认货物到货验收完成。2023年8月29日，合同约定",
+      "time" : null,
+      "amount" : null,
+      "unit" : null,
+      "status" : "PROVEN",
+      "revision" : "1",
+      "state" : "MATERIAL_PROVEN",
+      "anchorIds" : [ "fld_6fcd7385855c3956" ]
+    } ],
+    "propositions" : [ {
+      "id" : "AP-58df6268-2395-3acc-b23d-26547d157e3c",
+      "state" : "SUPPORTED",
+      "supportingFactIds" : [ "CF-48d7b09f-ec27-300a-98f9-0a2dc9a10f0e" ],
+      "adverseFactIds" : [ ],
+      "evidenceIds" : [ "fld_a807c1cbaffde13d" ]
+    }, {
+      "id" : "AP-6d1ab4c8-e52c-34e5-a4a1-f1f22058b341",
+      "state" : "SUPPORTED",
+      "supportingFactIds" : [ "CF-0894f906-6fc3-30dd-9ebc-5a49436fa61e" ],
+      "adverseFactIds" : [ ],
+      "evidenceIds" : [ "be67fd159510968d54e21c68b5bfe41df8985ed31e309ca6" ]
+    }, {
+      "id" : "AP-4e26ebe9-4fb8-3f00-9b3f-63de4c61dacc",
+      "state" : "SUPPORTED",
+      "supportingFactIds" : [ "CF-f4c1a46a-dfb7-3f00-9896-5db2addfc9f6" ],
+      "adverseFactIds" : [ ],
+      "evidenceIds" : [ "41e2a02a45fde90e8b6a135200453b2d93451d22619c04f6" ]
+    }, {
+      "id" : "AP-70686926-4ce7-3742-9a1e-bd367a579bb6",
+      "state" : "SUPPORTED",
+      "supportingFactIds" : [ "CF-f5b4ceb4-ac68-3033-84c4-afd667230d86" ],
+      "adverseFactIds" : [ ],
+      "evidenceIds" : [ "fld_01b1174d3bfa35df" ]
+    }, {
+      "id" : "AP-9133b7ad-6f16-3a32-b0e3-af8dc989f71b",
+      "state" : "SUPPORTED",
+      "supportingFactIds" : [ "CF-f801609a-0828-3bf3-8b9f-e51aa6924894" ],
+      "adverseFactIds" : [ ],
+      "evidenceIds" : [ "fld_b4acc96072ca793c" ]
+    }, {
+      "id" : "AP-dc05606b-47ce-3c40-bfb1-7a7d07052b37",
+      "state" : "SUPPORTED",
+      "supportingFactIds" : [ "CF-64cd6082-1910-39b5-9a40-745772f97257" ],
+      "adverseFactIds" : [ ],
+      "evidenceIds" : [ "6bb32762e697bc80da999cc465b4c5310156b974d5fbcc35" ]
+    }, {
+      "id" : "AP-6972b5d9-df18-38d7-9fe0-28dde33f6907",
+      "state" : "SUPPORTED",
+      "supportingFactIds" : [ "CF-c4c39051-3203-35f5-81a3-2f2625e57500" ],
+      "adverseFactIds" : [ ],
+      "evidenceIds" : [ "bccc8e91ba62358fd8dd8fe5584aec5449b56bf1f1120028" ]
+    }, {
+      "id" : "AP-e94a21d3-b5c4-3fe9-b1b8-c397cd7a76ab",
+      "state" : "SUPPORTED",
+      "supportingFactIds" : [ "CF-45962df7-dcdd-39a6-9b81-46912c59cf8c" ],
+      "adverseFactIds" : [ ],
+      "evidenceIds" : [ "fld_6fcd7385855c3956" ]
+    } ],
+    "elements" : [ {
+      "id" : "AE-b4700247-9071-34d3-9f04-0ce25c39d72b",
+      "code" : "CONTRACT_RELATION",
+      "state" : "UNSUPPORTED",
+      "propositionIds" : [ ],
+      "supportingFactIds" : [ ],
+      "adverseFactIds" : [ ],
+      "contestedFactIds" : [ ],
+      "evidenceIds" : [ ]
+    }, {
+      "id" : "AE-84a47001-b991-31e8-a401-8cda1c61ba64",
+      "code" : "FORMATION",
+      "state" : "UNSUPPORTED",
+      "propositionIds" : [ ],
+      "supportingFactIds" : [ ],
+      "adverseFactIds" : [ ],
+      "contestedFactIds" : [ ],
+      "evidenceIds" : [ ]
+    }, {
+      "id" : "AE-302c1b5a-ed5e-3665-8a75-883ddfed4c98",
+      "code" : "VALIDITY",
+      "state" : "UNSUPPORTED",
+      "propositionIds" : [ ],
+      "supportingFactIds" : [ ],
+      "adverseFactIds" : [ ],
+      "contestedFactIds" : [ ],
+      "evidenceIds" : [ ]
+    }, {
+      "id" : "AE-2fa139cf-2089-3954-85a3-3a47bd57b324",
+      "code" : "PRIMARY_OBLIGATION",
+      "state" : "UNSUPPORTED",
+      "propositionIds" : [ ],
+      "supportingFactIds" : [ ],
+      "adverseFactIds" : [ ],
+      "contestedFactIds" : [ ],
+      "evidenceIds" : [ ]
+    }, {
+      "id" : "AE-7bd809e0-e999-3177-a8db-b7f1ecd2c563",
+      "code" : "PERFORMANCE",
+      "state" : "UNSUPPORTED",
+      "propositionIds" : [ ],
+      "supportingFactIds" : [ ],
+      "adverseFactIds" : [ ],
+      "contestedFactIds" : [ ],
+      "evidenceIds" : [ ]
+    }, {
+      "id" : "AE-41bb7bbc-0a08-3c4f-b51d-063d88cc8321",
+      "code" : "OBLIGATION_TRIGGER",
+      "state" : "UNSUPPORTED",
+      "propositionIds" : [ ],
+      "supportingFactIds" : [ ],
+      "adverseFactIds" : [ ],
+      "contestedFactIds" : [ ],
+      "evidenceIds" : [ ]
+    }, {
+      "id" : "AE-a182da9f-b63f-3af0-90de-084d4b1e16b8",
+      "code" : "BREACH",
+      "state" : "UNSUPPORTED",
+      "propositionIds" : [ ],
+      "supportingFactIds" : [ ],
+      "adverseFactIds" : [ ],
+      "contestedFactIds" : [ ],
+      "evidenceIds" : [ ]
+    }, {
+      "id" : "AE-a1fbe430-bd56-36d2-9a54-16d9c9ab8aad",
+      "code" : "DEFENCE_EXEMPTION",
+      "state" : "UNSUPPORTED",
+      "propositionIds" : [ ],
+      "supportingFactIds" : [ ],
+      "adverseFactIds" : [ ],
+      "contestedFactIds" : [ ],
+      "evidenceIds" : [ ]
+    }, {
+      "id" : "AE-884e1320-c584-329b-96c2-df83c6c20117",
+      "code" : "LOSS",
+      "state" : "UNSUPPORTED",
+      "propositionIds" : [ ],
+      "supportingFactIds" : [ ],
+      "adverseFactIds" : [ ],
+      "contestedFactIds" : [ ],
+      "evidenceIds" : [ ]
+    }, {
+      "id" : "AE-c0a8c6b5-e721-30c0-9bb4-51a3e2015af0",
+      "code" : "CONTRACT_CAUSATION",
+      "state" : "UNSUPPORTED",
+      "propositionIds" : [ ],
+      "supportingFactIds" : [ ],
+      "adverseFactIds" : [ ],
+      "contestedFactIds" : [ ],
+      "evidenceIds" : [ ]
+    }, {
+      "id" : "AE-f0353728-b2f6-3b1c-9e31-a35d4f89a6ea",
+      "code" : "LIABILITY_SCOPE",
+      "state" : "UNSUPPORTED",
+      "propositionIds" : [ ],
+      "supportingFactIds" : [ ],
+      "adverseFactIds" : [ ],
+      "contestedFactIds" : [ ],
+      "evidenceIds" : [ ]
+    }, {
+      "id" : "AE-0deca5d9-abb0-3345-9283-a144556a562a",
+      "code" : "LIMITATION_PROCEDURE",
+      "state" : "UNSUPPORTED",
+      "propositionIds" : [ ],
+      "supportingFactIds" : [ ],
+      "adverseFactIds" : [ ],
+      "contestedFactIds" : [ ],
+      "evidenceIds" : [ ]
+    }, {
+      "id" : "AE-056ae512-c81d-3f89-a61b-ca967f09d4ab",
+      "code" : "SALE_SUBJECT",
+      "state" : "UNSUPPORTED",
+      "propositionIds" : [ ],
+      "supportingFactIds" : [ ],
+      "adverseFactIds" : [ ],
+      "contestedFactIds" : [ ],
+      "evidenceIds" : [ ]
+    }, {
+      "id" : "AE-441bd069-fda0-3a31-a306-1fd0d1b547f2",
+      "code" : "SALE_QUANTITY_QUALITY",
+      "state" : "UNSUPPORTED",
+      "propositionIds" : [ ],
+      "supportingFactIds" : [ ],
+      "adverseFactIds" : [ ],
+      "contestedFactIds" : [ ],
+      "evidenceIds" : [ ]
+    }, {
+      "id" : "AE-f5a851fb-43af-3884-9df8-768526da7939",
+      "code" : "GOODS_DELIVERY",
+      "state" : "UNSUPPORTED",
+      "propositionIds" : [ ],
+      "supportingFactIds" : [ ],
+      "adverseFactIds" : [ ],
+      "contestedFactIds" : [ ],
+      "evidenceIds" : [ ]
+    }, {
+      "id" : "AE-422d4df2-8915-313a-8c9c-17190fcaac6f",
+      "code" : "INSPECTION_ACCEPTANCE",
+      "state" : "SUPPORTED",
+      "propositionIds" : [ "AP-58df6268-2395-3acc-b23d-26547d157e3c", "AP-6d1ab4c8-e52c-34e5-a4a1-f1f22058b341", "AP-70686926-4ce7-3742-9a1e-bd367a579bb6", "AP-e94a21d3-b5c4-3fe9-b1b8-c397cd7a76ab" ],
+      "supportingFactIds" : [ "CF-48d7b09f-ec27-300a-98f9-0a2dc9a10f0e", "CF-0894f906-6fc3-30dd-9ebc-5a49436fa61e", "CF-f5b4ceb4-ac68-3033-84c4-afd667230d86", "CF-45962df7-dcdd-39a6-9b81-46912c59cf8c" ],
+      "adverseFactIds" : [ ],
+      "contestedFactIds" : [ ],
+      "evidenceIds" : [ "fld_a807c1cbaffde13d", "be67fd159510968d54e21c68b5bfe41df8985ed31e309ca6", "fld_01b1174d3bfa35df", "fld_6fcd7385855c3956" ]
+    }, {
+      "id" : "AE-9a5f1213-e576-36d6-9563-d862bb076ac0",
+      "code" : "RISK_TRANSFER",
+      "state" : "UNSUPPORTED",
+      "propositionIds" : [ ],
+      "supportingFactIds" : [ ],
+      "adverseFactIds" : [ ],
+      "contestedFactIds" : [ ],
+      "evidenceIds" : [ ]
+    }, {
+      "id" : "AE-a7934bf4-fc42-34c6-91ce-417d004e7c08",
+      "code" : "TITLE_TRANSFER",
+      "state" : "UNSUPPORTED",
+      "propositionIds" : [ ],
+      "supportingFactIds" : [ ],
+      "adverseFactIds" : [ ],
+      "contestedFactIds" : [ ],
+      "evidenceIds" : [ ]
+    }, {
+      "id" : "AE-6502b53b-35a6-3def-83d3-ef3f2f814699",
+      "code" : "QUALITY_OBJECTION_WARRANTY",
+      "state" : "SUPPORTED",
+      "propositionIds" : [ "AP-58df6268-2395-3acc-b23d-26547d157e3c", "AP-6d1ab4c8-e52c-34e5-a4a1-f1f22058b341", "AP-70686926-4ce7-3742-9a1e-bd367a579bb6" ],
+      "supportingFactIds" : [ "CF-48d7b09f-ec27-300a-98f9-0a2dc9a10f0e", "CF-0894f906-6fc3-30dd-9ebc-5a49436fa61e", "CF-f5b4ceb4-ac68-3033-84c4-afd667230d86" ],
+      "adverseFactIds" : [ ],
+      "contestedFactIds" : [ ],
+      "evidenceIds" : [ "fld_a807c1cbaffde13d", "be67fd159510968d54e21c68b5bfe41df8985ed31e309ca6", "fld_01b1174d3bfa35df" ]
+    } ],
+    "issues" : [ {
+      "id" : "AI-6a377ea7-a4ae-32b6-897f-5758212e69ae",
+      "elementIds" : [ "AE-b4700247-9071-34d3-9f04-0ce25c39d72b" ],
+      "elementCodes" : [ "CONTRACT_RELATION" ],
+      "status" : "ACTIVE",
+      "required" : true
+    }, {
+      "id" : "AI-e21d2572-3f5c-3591-97cf-7ba66a6b0601",
+      "elementIds" : [ "AE-84a47001-b991-31e8-a401-8cda1c61ba64" ],
+      "elementCodes" : [ "FORMATION" ],
+      "status" : "ACTIVE",
+      "required" : true
+    }, {
+      "id" : "AI-bf85a2da-5362-34cd-9d53-3bbf58171c3e",
+      "elementIds" : [ "AE-302c1b5a-ed5e-3665-8a75-883ddfed4c98" ],
+      "elementCodes" : [ "VALIDITY" ],
+      "status" : "ACTIVE",
+      "required" : true
+    }, {
+      "id" : "AI-843ac93b-e2b9-3adf-b714-125ae63cda51",
+      "elementIds" : [ "AE-2fa139cf-2089-3954-85a3-3a47bd57b324" ],
+      "elementCodes" : [ "PRIMARY_OBLIGATION" ],
+      "status" : "ACTIVE",
+      "required" : true
+    }, {
+      "id" : "AI-d944214b-ba40-3217-be46-f3f158355832",
+      "elementIds" : [ "AE-7bd809e0-e999-3177-a8db-b7f1ecd2c563" ],
+      "elementCodes" : [ "PERFORMANCE" ],
+      "status" : "ACTIVE",
+      "required" : true
+    }, {
+      "id" : "AI-00edf91a-891a-3c99-b95d-8b38c50019dd",
+      "elementIds" : [ "AE-41bb7bbc-0a08-3c4f-b51d-063d88cc8321" ],
+      "elementCodes" : [ "OBLIGATION_TRIGGER" ],
+      "status" : "ACTIVE",
+      "required" : true
+    }, {
+      "id" : "AI-a086875d-be3a-3418-bf15-a5d7a2181ef2",
+      "elementIds" : [ "AE-a182da9f-b63f-3af0-90de-084d4b1e16b8" ],
+      "elementCodes" : [ "BREACH" ],
+      "status" : "ACTIVE",
+      "required" : true
+    }, {
+      "id" : "AI-dbc57fb6-5b7e-38a3-a006-897317bc5721",
+      "elementIds" : [ "AE-a1fbe430-bd56-36d2-9a54-16d9c9ab8aad" ],
+      "elementCodes" : [ "DEFENCE_EXEMPTION" ],
+      "status" : "ACTIVE",
+      "required" : true
+    }, {
+      "id" : "AI-cc888d9c-8213-3b75-bbdf-368190c1a458",
+      "elementIds" : [ "AE-884e1320-c584-329b-96c2-df83c6c20117" ],
+      "elementCodes" : [ "LOSS" ],
+      "status" : "ACTIVE",
+      "required" : true
+    }, {
+      "id" : "AI-2c7a855c-f9f3-32df-b9aa-b95c817b54b8",
+      "elementIds" : [ "AE-c0a8c6b5-e721-30c0-9bb4-51a3e2015af0" ],
+      "elementCodes" : [ "CONTRACT_CAUSATION" ],
+      "status" : "ACTIVE",
+      "required" : true
+    }, {
+      "id" : "AI-c2fcb294-4fb6-33d3-89b0-89ec004ca51d",
+      "elementIds" : [ "AE-f0353728-b2f6-3b1c-9e31-a35d4f89a6ea" ],
+      "elementCodes" : [ "LIABILITY_SCOPE" ],
+      "status" : "ACTIVE",
+      "required" : true
+    }, {
+      "id" : "AI-9c5480e8-e929-3874-bc5c-ce10dd703658",
+      "elementIds" : [ "AE-0deca5d9-abb0-3345-9283-a144556a562a" ],
+      "elementCodes" : [ "LIMITATION_PROCEDURE" ],
+      "status" : "ACTIVE",
+      "required" : true
+    }, {
+      "id" : "AI-4dfec346-e41a-3b31-aee3-c74978cf4b9d",
+      "elementIds" : [ "AE-056ae512-c81d-3f89-a61b-ca967f09d4ab" ],
+      "elementCodes" : [ "SALE_SUBJECT" ],
+      "status" : "ACTIVE",
+      "required" : true
+    }, {
+      "id" : "AI-97045059-c983-3941-8791-ab2960bd0d7f",
+      "elementIds" : [ "AE-441bd069-fda0-3a31-a306-1fd0d1b547f2" ],
+      "elementCodes" : [ "SALE_QUANTITY_QUALITY" ],
+      "status" : "ACTIVE",
+      "required" : true
+    }, {
+      "id" : "AI-83709aeb-af0e-32a7-9079-351231368a84",
+      "elementIds" : [ "AE-f5a851fb-43af-3884-9df8-768526da7939" ],
+      "elementCodes" : [ "GOODS_DELIVERY" ],
+      "status" : "ACTIVE",
+      "required" : true
+    }, {
+      "id" : "AI-89b52514-ea0e-36a6-a1de-3072e57cff28",
+      "elementIds" : [ "AE-422d4df2-8915-313a-8c9c-17190fcaac6f" ],
+      "elementCodes" : [ "INSPECTION_ACCEPTANCE" ],
+      "status" : "ACTIVE",
+      "required" : true
+    }, {
+      "id" : "AI-95986ee5-6b72-30e4-ba7a-9affcc488078",
+      "elementIds" : [ "AE-9a5f1213-e576-36d6-9563-d862bb076ac0" ],
+      "elementCodes" : [ "RISK_TRANSFER" ],
+      "status" : "ACTIVE",
+      "required" : true
+    }, {
+      "id" : "AI-09682bb2-8887-360c-b60a-c2b94e52cea1",
+      "elementIds" : [ "AE-a7934bf4-fc42-34c6-91ce-417d004e7c08" ],
+      "elementCodes" : [ "TITLE_TRANSFER" ],
+      "status" : "ACTIVE",
+      "required" : true
+    } ],
+    "forbiddenIssueElementCodes" : [ "PAYMENT_DUE_CERTAIN" ],
+    "researchQuestions" : [ {
+      "id" : "RQ-a5c06903-2d90-3d44-b4b2-af61338e438b",
+      "issueIds" : [ "AI-6a377ea7-a4ae-32b6-897f-5758212e69ae" ],
+      "type" : "PRIMARY",
+      "coverageStatus" : "PARTIAL"
+    }, {
+      "id" : "RQ-b3f4947f-f018-3bc4-90ba-eab4c20591ad",
+      "issueIds" : [ "AI-6a377ea7-a4ae-32b6-897f-5758212e69ae" ],
+      "type" : "COUNTER",
+      "coverageStatus" : "PARTIAL"
+    }, {
+      "id" : "RQ-62774294-ae41-3d58-b45d-0848e6857270",
+      "issueIds" : [ "AI-e21d2572-3f5c-3591-97cf-7ba66a6b0601" ],
+      "type" : "PRIMARY",
+      "coverageStatus" : "PARTIAL"
+    }, {
+      "id" : "RQ-d3803794-e9c4-3c9d-b924-af97f4ff5389",
+      "issueIds" : [ "AI-e21d2572-3f5c-3591-97cf-7ba66a6b0601" ],
+      "type" : "COUNTER",
+      "coverageStatus" : "PARTIAL"
+    }, {
+      "id" : "RQ-39d1fa95-10d0-3878-9aea-f71681433f5f",
+      "issueIds" : [ "AI-bf85a2da-5362-34cd-9d53-3bbf58171c3e" ],
+      "type" : "PRIMARY",
+      "coverageStatus" : "PARTIAL"
+    }, {
+      "id" : "RQ-88727c22-989c-342a-bac8-30d74bac7ecc",
+      "issueIds" : [ "AI-bf85a2da-5362-34cd-9d53-3bbf58171c3e" ],
+      "type" : "COUNTER",
+      "coverageStatus" : "PARTIAL"
+    }, {
+      "id" : "RQ-9128009e-642c-3eab-b341-c27a546e5f08",
+      "issueIds" : [ "AI-843ac93b-e2b9-3adf-b714-125ae63cda51" ],
+      "type" : "PRIMARY",
+      "coverageStatus" : "PARTIAL"
+    }, {
+      "id" : "RQ-49ee9e21-17eb-39b1-9b81-aaf149b03aea",
+      "issueIds" : [ "AI-843ac93b-e2b9-3adf-b714-125ae63cda51" ],
+      "type" : "COUNTER",
+      "coverageStatus" : "PARTIAL"
+    }, {
+      "id" : "RQ-b5ed819a-15c4-3379-9b77-5459b7617d5b",
+      "issueIds" : [ "AI-d944214b-ba40-3217-be46-f3f158355832" ],
+      "type" : "PRIMARY",
+      "coverageStatus" : "PARTIAL"
+    }, {
+      "id" : "RQ-3e88dfcf-44fb-3ac9-a051-3ee19c221c4f",
+      "issueIds" : [ "AI-d944214b-ba40-3217-be46-f3f158355832" ],
+      "type" : "COUNTER",
+      "coverageStatus" : "PARTIAL"
+    }, {
+      "id" : "RQ-d68d5cd4-62bf-3ba8-b3f3-c81a119cecf7",
+      "issueIds" : [ "AI-00edf91a-891a-3c99-b95d-8b38c50019dd" ],
+      "type" : "PRIMARY",
+      "coverageStatus" : "PARTIAL"
+    }, {
+      "id" : "RQ-8a7d55dd-e1de-3be1-8dbf-4c90e2adb450",
+      "issueIds" : [ "AI-00edf91a-891a-3c99-b95d-8b38c50019dd" ],
+      "type" : "COUNTER",
+      "coverageStatus" : "PARTIAL"
+    }, {
+      "id" : "RQ-522ebcb9-22f7-33aa-b974-1f6d216e6ee4",
+      "issueIds" : [ "AI-a086875d-be3a-3418-bf15-a5d7a2181ef2" ],
+      "type" : "PRIMARY",
+      "coverageStatus" : "PARTIAL"
+    }, {
+      "id" : "RQ-12c4457b-3c33-3a37-9ef2-85869f3aeaa4",
+      "issueIds" : [ "AI-a086875d-be3a-3418-bf15-a5d7a2181ef2" ],
+      "type" : "COUNTER",
+      "coverageStatus" : "PARTIAL"
+    }, {
+      "id" : "RQ-a85ca8ac-4d97-3ac6-b16b-34bbe6c88a9a",
+      "issueIds" : [ "AI-dbc57fb6-5b7e-38a3-a006-897317bc5721" ],
+      "type" : "PRIMARY",
+      "coverageStatus" : "PARTIAL"
+    }, {
+      "id" : "RQ-a7117588-97d5-347b-ba5b-61722adf4a5c",
+      "issueIds" : [ "AI-dbc57fb6-5b7e-38a3-a006-897317bc5721" ],
+      "type" : "COUNTER",
+      "coverageStatus" : "PARTIAL"
+    }, {
+      "id" : "RQ-67589226-de98-38a4-b2bd-ed205859df25",
+      "issueIds" : [ "AI-dbc57fb6-5b7e-38a3-a006-897317bc5721" ],
+      "type" : "EXCEPTION",
+      "coverageStatus" : "PARTIAL"
+    }, {
+      "id" : "RQ-25dd6ebc-bf38-3ffd-8111-8a2aae0181d3",
+      "issueIds" : [ "AI-cc888d9c-8213-3b75-bbdf-368190c1a458" ],
+      "type" : "PRIMARY",
+      "coverageStatus" : "PARTIAL"
+    }, {
+      "id" : "RQ-ea7a632a-bd66-3e82-8bff-79f447032a6b",
+      "issueIds" : [ "AI-cc888d9c-8213-3b75-bbdf-368190c1a458" ],
+      "type" : "COUNTER",
+      "coverageStatus" : "PARTIAL"
+    }, {
+      "id" : "RQ-eea11f8b-0f9c-341f-afb0-cfa13ffa0440",
+      "issueIds" : [ "AI-2c7a855c-f9f3-32df-b9aa-b95c817b54b8" ],
+      "type" : "PRIMARY",
+      "coverageStatus" : "PARTIAL"
+    }, {
+      "id" : "RQ-e5d24d3e-66d1-35d5-a4d9-f5eb14ad0e63",
+      "issueIds" : [ "AI-2c7a855c-f9f3-32df-b9aa-b95c817b54b8" ],
+      "type" : "COUNTER",
+      "coverageStatus" : "PARTIAL"
+    }, {
+      "id" : "RQ-3ad63189-38f8-3ff2-97f2-71c10a6deb5b",
+      "issueIds" : [ "AI-c2fcb294-4fb6-33d3-89b0-89ec004ca51d" ],
+      "type" : "PRIMARY",
+      "coverageStatus" : "PARTIAL"
+    }, {
+      "id" : "RQ-4f380db7-0aeb-3662-b2a3-eba4161efe66",
+      "issueIds" : [ "AI-c2fcb294-4fb6-33d3-89b0-89ec004ca51d" ],
+      "type" : "COUNTER",
+      "coverageStatus" : "PARTIAL"
+    }, {
+      "id" : "RQ-6ecfcc07-38ec-3518-aa19-56411209f5b0",
+      "issueIds" : [ "AI-9c5480e8-e929-3874-bc5c-ce10dd703658" ],
+      "type" : "PRIMARY",
+      "coverageStatus" : "PARTIAL"
+    }, {
+      "id" : "RQ-d9cbf924-2f33-3487-8cd9-25b934a67ecb",
+      "issueIds" : [ "AI-4dfec346-e41a-3b31-aee3-c74978cf4b9d" ],
+      "type" : "PRIMARY",
+      "coverageStatus" : "PARTIAL"
+    }, {
+      "id" : "RQ-cde1f61d-e318-3ead-85c6-22bccd111a61",
+      "issueIds" : [ "AI-4dfec346-e41a-3b31-aee3-c74978cf4b9d" ],
+      "type" : "COUNTER",
+      "coverageStatus" : "PARTIAL"
+    }, {
+      "id" : "RQ-fb2c105b-b9f9-3668-9396-937fcb837c4c",
+      "issueIds" : [ "AI-97045059-c983-3941-8791-ab2960bd0d7f" ],
+      "type" : "PRIMARY",
+      "coverageStatus" : "PARTIAL"
+    }, {
+      "id" : "RQ-656059ab-e552-3a54-aea6-cde83ff446ab",
+      "issueIds" : [ "AI-97045059-c983-3941-8791-ab2960bd0d7f" ],
+      "type" : "COUNTER",
+      "coverageStatus" : "PARTIAL"
+    }, {
+      "id" : "RQ-83c62be9-369f-3aeb-80c5-aa5e5c584318",
+      "issueIds" : [ "AI-83709aeb-af0e-32a7-9079-351231368a84" ],
+      "type" : "PRIMARY",
+      "coverageStatus" : "PARTIAL"
+    }, {
+      "id" : "RQ-3a88227e-2c23-3ba0-9965-50f8e91b416d",
+      "issueIds" : [ "AI-83709aeb-af0e-32a7-9079-351231368a84" ],
+      "type" : "COUNTER",
+      "coverageStatus" : "PARTIAL"
+    }, {
+      "id" : "RQ-76fb12bb-ca3e-3996-9c7c-b2efe4449542",
+      "issueIds" : [ "AI-89b52514-ea0e-36a6-a1de-3072e57cff28" ],
+      "type" : "PRIMARY",
+      "coverageStatus" : "PARTIAL"
+    }, {
+      "id" : "RQ-780a7aaf-40d5-322f-ad1d-a479b283056e",
+      "issueIds" : [ "AI-89b52514-ea0e-36a6-a1de-3072e57cff28" ],
+      "type" : "COUNTER",
+      "coverageStatus" : "PARTIAL"
+    }, {
+      "id" : "RQ-2a33f78b-2dd0-3e10-bbf6-48d621dad780",
+      "issueIds" : [ "AI-95986ee5-6b72-30e4-ba7a-9affcc488078" ],
+      "type" : "PRIMARY",
+      "coverageStatus" : "PARTIAL"
+    }, {
+      "id" : "RQ-4c4e14ff-b9a8-3b7c-8c4c-8f454c42e624",
+      "issueIds" : [ "AI-09682bb2-8887-360c-b60a-c2b94e52cea1" ],
+      "type" : "PRIMARY",
+      "coverageStatus" : "PARTIAL"
+    } ],
+    "authorities" : [ {
+      "id" : "H-CONTRACT-1:RQ-a5c06903-2d90-3d44-b4b2-af61338e438b",
+      "rqIds" : [ "RQ-a5c06903-2d90-3d44-b4b2-af61338e438b" ],
+      "issueIds" : [ "AI-6a377ea7-a4ae-32b6-897f-5758212e69ae" ],
+      "type" : "NORMATIVE",
+      "status" : "VERIFIED",
+      "textAnchor" : "当事人应当按照约定全面履行自己的义务，并应当遵循诚信原则，根据合同的性质、目的和交易习惯履行通知、协助、保密等义务。"
+    }, {
+      "id" : "H-CONTRACT-1:RQ-b3f4947f-f018-3bc4-90ba-eab4c20591ad",
+      "rqIds" : [ "RQ-b3f4947f-f018-3bc4-90ba-eab4c20591ad" ],
+      "issueIds" : [ "AI-6a377ea7-a4ae-32b6-897f-5758212e69ae" ],
+      "type" : "NORMATIVE",
+      "status" : "VERIFIED",
+      "textAnchor" : "当事人应当按照约定全面履行自己的义务，并应当遵循诚信原则，根据合同的性质、目的和交易习惯履行通知、协助、保密等义务。"
+    }, {
+      "id" : "H-CONTRACT-1:RQ-62774294-ae41-3d58-b45d-0848e6857270",
+      "rqIds" : [ "RQ-62774294-ae41-3d58-b45d-0848e6857270" ],
+      "issueIds" : [ "AI-e21d2572-3f5c-3591-97cf-7ba66a6b0601" ],
+      "type" : "NORMATIVE",
+      "status" : "VERIFIED",
+      "textAnchor" : "当事人应当按照约定全面履行自己的义务，并应当遵循诚信原则，根据合同的性质、目的和交易习惯履行通知、协助、保密等义务。"
+    }, {
+      "id" : "H-CONTRACT-1:RQ-d3803794-e9c4-3c9d-b924-af97f4ff5389",
+      "rqIds" : [ "RQ-d3803794-e9c4-3c9d-b924-af97f4ff5389" ],
+      "issueIds" : [ "AI-e21d2572-3f5c-3591-97cf-7ba66a6b0601" ],
+      "type" : "NORMATIVE",
+      "status" : "VERIFIED",
+      "textAnchor" : "当事人应当按照约定全面履行自己的义务，并应当遵循诚信原则，根据合同的性质、目的和交易习惯履行通知、协助、保密等义务。"
+    }, {
+      "id" : "H-CONTRACT-1:RQ-39d1fa95-10d0-3878-9aea-f71681433f5f",
+      "rqIds" : [ "RQ-39d1fa95-10d0-3878-9aea-f71681433f5f" ],
+      "issueIds" : [ "AI-bf85a2da-5362-34cd-9d53-3bbf58171c3e" ],
+      "type" : "NORMATIVE",
+      "status" : "VERIFIED",
+      "textAnchor" : "当事人应当按照约定全面履行自己的义务，并应当遵循诚信原则，根据合同的性质、目的和交易习惯履行通知、协助、保密等义务。"
+    }, {
+      "id" : "H-CONTRACT-1:RQ-88727c22-989c-342a-bac8-30d74bac7ecc",
+      "rqIds" : [ "RQ-88727c22-989c-342a-bac8-30d74bac7ecc" ],
+      "issueIds" : [ "AI-bf85a2da-5362-34cd-9d53-3bbf58171c3e" ],
+      "type" : "NORMATIVE",
+      "status" : "VERIFIED",
+      "textAnchor" : "当事人应当按照约定全面履行自己的义务，并应当遵循诚信原则，根据合同的性质、目的和交易习惯履行通知、协助、保密等义务。"
+    }, {
+      "id" : "H-CONTRACT-1:RQ-9128009e-642c-3eab-b341-c27a546e5f08",
+      "rqIds" : [ "RQ-9128009e-642c-3eab-b341-c27a546e5f08" ],
+      "issueIds" : [ "AI-843ac93b-e2b9-3adf-b714-125ae63cda51" ],
+      "type" : "NORMATIVE",
+      "status" : "VERIFIED",
+      "textAnchor" : "当事人应当按照约定全面履行自己的义务，并应当遵循诚信原则，根据合同的性质、目的和交易习惯履行通知、协助、保密等义务。"
+    }, {
+      "id" : "H-CONTRACT-1:RQ-49ee9e21-17eb-39b1-9b81-aaf149b03aea",
+      "rqIds" : [ "RQ-49ee9e21-17eb-39b1-9b81-aaf149b03aea" ],
+      "issueIds" : [ "AI-843ac93b-e2b9-3adf-b714-125ae63cda51" ],
+      "type" : "NORMATIVE",
+      "status" : "VERIFIED",
+      "textAnchor" : "当事人应当按照约定全面履行自己的义务，并应当遵循诚信原则，根据合同的性质、目的和交易习惯履行通知、协助、保密等义务。"
+    }, {
+      "id" : "H-CONTRACT-1:RQ-b5ed819a-15c4-3379-9b77-5459b7617d5b",
+      "rqIds" : [ "RQ-b5ed819a-15c4-3379-9b77-5459b7617d5b" ],
+      "issueIds" : [ "AI-d944214b-ba40-3217-be46-f3f158355832" ],
+      "type" : "NORMATIVE",
+      "status" : "VERIFIED",
+      "textAnchor" : "当事人应当按照约定全面履行自己的义务，并应当遵循诚信原则，根据合同的性质、目的和交易习惯履行通知、协助、保密等义务。"
+    }, {
+      "id" : "H-CONTRACT-1:RQ-3e88dfcf-44fb-3ac9-a051-3ee19c221c4f",
+      "rqIds" : [ "RQ-3e88dfcf-44fb-3ac9-a051-3ee19c221c4f" ],
+      "issueIds" : [ "AI-d944214b-ba40-3217-be46-f3f158355832" ],
+      "type" : "NORMATIVE",
+      "status" : "VERIFIED",
+      "textAnchor" : "当事人应当按照约定全面履行自己的义务，并应当遵循诚信原则，根据合同的性质、目的和交易习惯履行通知、协助、保密等义务。"
+    }, {
+      "id" : "H-CONTRACT-1:RQ-d68d5cd4-62bf-3ba8-b3f3-c81a119cecf7",
+      "rqIds" : [ "RQ-d68d5cd4-62bf-3ba8-b3f3-c81a119cecf7" ],
+      "issueIds" : [ "AI-00edf91a-891a-3c99-b95d-8b38c50019dd" ],
+      "type" : "NORMATIVE",
+      "status" : "VERIFIED",
+      "textAnchor" : "当事人应当按照约定全面履行自己的义务，并应当遵循诚信原则，根据合同的性质、目的和交易习惯履行通知、协助、保密等义务。"
+    }, {
+      "id" : "H-CONTRACT-1:RQ-8a7d55dd-e1de-3be1-8dbf-4c90e2adb450",
+      "rqIds" : [ "RQ-8a7d55dd-e1de-3be1-8dbf-4c90e2adb450" ],
+      "issueIds" : [ "AI-00edf91a-891a-3c99-b95d-8b38c50019dd" ],
+      "type" : "NORMATIVE",
+      "status" : "VERIFIED",
+      "textAnchor" : "当事人应当按照约定全面履行自己的义务，并应当遵循诚信原则，根据合同的性质、目的和交易习惯履行通知、协助、保密等义务。"
+    }, {
+      "id" : "H-CONTRACT-1:RQ-522ebcb9-22f7-33aa-b974-1f6d216e6ee4",
+      "rqIds" : [ "RQ-522ebcb9-22f7-33aa-b974-1f6d216e6ee4" ],
+      "issueIds" : [ "AI-a086875d-be3a-3418-bf15-a5d7a2181ef2" ],
+      "type" : "NORMATIVE",
+      "status" : "VERIFIED",
+      "textAnchor" : "当事人应当按照约定全面履行自己的义务，并应当遵循诚信原则，根据合同的性质、目的和交易习惯履行通知、协助、保密等义务。"
+    }, {
+      "id" : "H-CONTRACT-1:RQ-12c4457b-3c33-3a37-9ef2-85869f3aeaa4",
+      "rqIds" : [ "RQ-12c4457b-3c33-3a37-9ef2-85869f3aeaa4" ],
+      "issueIds" : [ "AI-a086875d-be3a-3418-bf15-a5d7a2181ef2" ],
+      "type" : "NORMATIVE",
+      "status" : "VERIFIED",
+      "textAnchor" : "当事人应当按照约定全面履行自己的义务，并应当遵循诚信原则，根据合同的性质、目的和交易习惯履行通知、协助、保密等义务。"
+    }, {
+      "id" : "H-CONTRACT-1:RQ-a85ca8ac-4d97-3ac6-b16b-34bbe6c88a9a",
+      "rqIds" : [ "RQ-a85ca8ac-4d97-3ac6-b16b-34bbe6c88a9a" ],
+      "issueIds" : [ "AI-dbc57fb6-5b7e-38a3-a006-897317bc5721" ],
+      "type" : "NORMATIVE",
+      "status" : "VERIFIED",
+      "textAnchor" : "当事人应当按照约定全面履行自己的义务，并应当遵循诚信原则，根据合同的性质、目的和交易习惯履行通知、协助、保密等义务。"
+    }, {
+      "id" : "H-CONTRACT-1:RQ-a7117588-97d5-347b-ba5b-61722adf4a5c",
+      "rqIds" : [ "RQ-a7117588-97d5-347b-ba5b-61722adf4a5c" ],
+      "issueIds" : [ "AI-dbc57fb6-5b7e-38a3-a006-897317bc5721" ],
+      "type" : "NORMATIVE",
+      "status" : "VERIFIED",
+      "textAnchor" : "当事人应当按照约定全面履行自己的义务，并应当遵循诚信原则，根据合同的性质、目的和交易习惯履行通知、协助、保密等义务。"
+    }, {
+      "id" : "H-CONTRACT-1:RQ-67589226-de98-38a4-b2bd-ed205859df25",
+      "rqIds" : [ "RQ-67589226-de98-38a4-b2bd-ed205859df25" ],
+      "issueIds" : [ "AI-dbc57fb6-5b7e-38a3-a006-897317bc5721" ],
+      "type" : "NORMATIVE",
+      "status" : "VERIFIED",
+      "textAnchor" : "当事人应当按照约定全面履行自己的义务，并应当遵循诚信原则，根据合同的性质、目的和交易习惯履行通知、协助、保密等义务。"
+    }, {
+      "id" : "H-CONTRACT-1:RQ-25dd6ebc-bf38-3ffd-8111-8a2aae0181d3",
+      "rqIds" : [ "RQ-25dd6ebc-bf38-3ffd-8111-8a2aae0181d3" ],
+      "issueIds" : [ "AI-cc888d9c-8213-3b75-bbdf-368190c1a458" ],
+      "type" : "NORMATIVE",
+      "status" : "VERIFIED",
+      "textAnchor" : "当事人应当按照约定全面履行自己的义务，并应当遵循诚信原则，根据合同的性质、目的和交易习惯履行通知、协助、保密等义务。"
+    }, {
+      "id" : "H-CONTRACT-1:RQ-ea7a632a-bd66-3e82-8bff-79f447032a6b",
+      "rqIds" : [ "RQ-ea7a632a-bd66-3e82-8bff-79f447032a6b" ],
+      "issueIds" : [ "AI-cc888d9c-8213-3b75-bbdf-368190c1a458" ],
+      "type" : "NORMATIVE",
+      "status" : "VERIFIED",
+      "textAnchor" : "当事人应当按照约定全面履行自己的义务，并应当遵循诚信原则，根据合同的性质、目的和交易习惯履行通知、协助、保密等义务。"
+    }, {
+      "id" : "H-CONTRACT-1:RQ-eea11f8b-0f9c-341f-afb0-cfa13ffa0440",
+      "rqIds" : [ "RQ-eea11f8b-0f9c-341f-afb0-cfa13ffa0440" ],
+      "issueIds" : [ "AI-2c7a855c-f9f3-32df-b9aa-b95c817b54b8" ],
+      "type" : "NORMATIVE",
+      "status" : "VERIFIED",
+      "textAnchor" : "当事人应当按照约定全面履行自己的义务，并应当遵循诚信原则，根据合同的性质、目的和交易习惯履行通知、协助、保密等义务。"
+    }, {
+      "id" : "H-CONTRACT-1:RQ-e5d24d3e-66d1-35d5-a4d9-f5eb14ad0e63",
+      "rqIds" : [ "RQ-e5d24d3e-66d1-35d5-a4d9-f5eb14ad0e63" ],
+      "issueIds" : [ "AI-2c7a855c-f9f3-32df-b9aa-b95c817b54b8" ],
+      "type" : "NORMATIVE",
+      "status" : "VERIFIED",
+      "textAnchor" : "当事人应当按照约定全面履行自己的义务，并应当遵循诚信原则，根据合同的性质、目的和交易习惯履行通知、协助、保密等义务。"
+    }, {
+      "id" : "H-CONTRACT-1:RQ-3ad63189-38f8-3ff2-97f2-71c10a6deb5b",
+      "rqIds" : [ "RQ-3ad63189-38f8-3ff2-97f2-71c10a6deb5b" ],
+      "issueIds" : [ "AI-c2fcb294-4fb6-33d3-89b0-89ec004ca51d" ],
+      "type" : "NORMATIVE",
+      "status" : "VERIFIED",
+      "textAnchor" : "当事人应当按照约定全面履行自己的义务，并应当遵循诚信原则，根据合同的性质、目的和交易习惯履行通知、协助、保密等义务。"
+    }, {
+      "id" : "H-CONTRACT-1:RQ-4f380db7-0aeb-3662-b2a3-eba4161efe66",
+      "rqIds" : [ "RQ-4f380db7-0aeb-3662-b2a3-eba4161efe66" ],
+      "issueIds" : [ "AI-c2fcb294-4fb6-33d3-89b0-89ec004ca51d" ],
+      "type" : "NORMATIVE",
+      "status" : "VERIFIED",
+      "textAnchor" : "当事人应当按照约定全面履行自己的义务，并应当遵循诚信原则，根据合同的性质、目的和交易习惯履行通知、协助、保密等义务。"
+    }, {
+      "id" : "H-CONTRACT-1:RQ-6ecfcc07-38ec-3518-aa19-56411209f5b0",
+      "rqIds" : [ "RQ-6ecfcc07-38ec-3518-aa19-56411209f5b0" ],
+      "issueIds" : [ "AI-9c5480e8-e929-3874-bc5c-ce10dd703658" ],
+      "type" : "NORMATIVE",
+      "status" : "VERIFIED",
+      "textAnchor" : "当事人应当按照约定全面履行自己的义务，并应当遵循诚信原则，根据合同的性质、目的和交易习惯履行通知、协助、保密等义务。"
+    }, {
+      "id" : "H-CONTRACT-1:RQ-d9cbf924-2f33-3487-8cd9-25b934a67ecb",
+      "rqIds" : [ "RQ-d9cbf924-2f33-3487-8cd9-25b934a67ecb" ],
+      "issueIds" : [ "AI-4dfec346-e41a-3b31-aee3-c74978cf4b9d" ],
+      "type" : "NORMATIVE",
+      "status" : "VERIFIED",
+      "textAnchor" : "当事人应当按照约定全面履行自己的义务，并应当遵循诚信原则，根据合同的性质、目的和交易习惯履行通知、协助、保密等义务。"
+    }, {
+      "id" : "H-CONTRACT-1:RQ-cde1f61d-e318-3ead-85c6-22bccd111a61",
+      "rqIds" : [ "RQ-cde1f61d-e318-3ead-85c6-22bccd111a61" ],
+      "issueIds" : [ "AI-4dfec346-e41a-3b31-aee3-c74978cf4b9d" ],
+      "type" : "NORMATIVE",
+      "status" : "VERIFIED",
+      "textAnchor" : "当事人应当按照约定全面履行自己的义务，并应当遵循诚信原则，根据合同的性质、目的和交易习惯履行通知、协助、保密等义务。"
+    }, {
+      "id" : "H-CONTRACT-1:RQ-fb2c105b-b9f9-3668-9396-937fcb837c4c",
+      "rqIds" : [ "RQ-fb2c105b-b9f9-3668-9396-937fcb837c4c" ],
+      "issueIds" : [ "AI-97045059-c983-3941-8791-ab2960bd0d7f" ],
+      "type" : "NORMATIVE",
+      "status" : "VERIFIED",
+      "textAnchor" : "当事人应当按照约定全面履行自己的义务，并应当遵循诚信原则，根据合同的性质、目的和交易习惯履行通知、协助、保密等义务。"
+    }, {
+      "id" : "H-CONTRACT-1:RQ-656059ab-e552-3a54-aea6-cde83ff446ab",
+      "rqIds" : [ "RQ-656059ab-e552-3a54-aea6-cde83ff446ab" ],
+      "issueIds" : [ "AI-97045059-c983-3941-8791-ab2960bd0d7f" ],
+      "type" : "NORMATIVE",
+      "status" : "VERIFIED",
+      "textAnchor" : "当事人应当按照约定全面履行自己的义务，并应当遵循诚信原则，根据合同的性质、目的和交易习惯履行通知、协助、保密等义务。"
+    }, {
+      "id" : "H-CONTRACT-1:RQ-83c62be9-369f-3aeb-80c5-aa5e5c584318",
+      "rqIds" : [ "RQ-83c62be9-369f-3aeb-80c5-aa5e5c584318" ],
+      "issueIds" : [ "AI-83709aeb-af0e-32a7-9079-351231368a84" ],
+      "type" : "NORMATIVE",
+      "status" : "VERIFIED",
+      "textAnchor" : "当事人应当按照约定全面履行自己的义务，并应当遵循诚信原则，根据合同的性质、目的和交易习惯履行通知、协助、保密等义务。"
+    }, {
+      "id" : "H-CONTRACT-1:RQ-3a88227e-2c23-3ba0-9965-50f8e91b416d",
+      "rqIds" : [ "RQ-3a88227e-2c23-3ba0-9965-50f8e91b416d" ],
+      "issueIds" : [ "AI-83709aeb-af0e-32a7-9079-351231368a84" ],
+      "type" : "NORMATIVE",
+      "status" : "VERIFIED",
+      "textAnchor" : "当事人应当按照约定全面履行自己的义务，并应当遵循诚信原则，根据合同的性质、目的和交易习惯履行通知、协助、保密等义务。"
+    }, {
+      "id" : "H-CONTRACT-1:RQ-76fb12bb-ca3e-3996-9c7c-b2efe4449542",
+      "rqIds" : [ "RQ-76fb12bb-ca3e-3996-9c7c-b2efe4449542" ],
+      "issueIds" : [ "AI-89b52514-ea0e-36a6-a1de-3072e57cff28" ],
+      "type" : "NORMATIVE",
+      "status" : "VERIFIED",
+      "textAnchor" : "当事人应当按照约定全面履行自己的义务，并应当遵循诚信原则，根据合同的性质、目的和交易习惯履行通知、协助、保密等义务。"
+    }, {
+      "id" : "H-CONTRACT-1:RQ-780a7aaf-40d5-322f-ad1d-a479b283056e",
+      "rqIds" : [ "RQ-780a7aaf-40d5-322f-ad1d-a479b283056e" ],
+      "issueIds" : [ "AI-89b52514-ea0e-36a6-a1de-3072e57cff28" ],
+      "type" : "NORMATIVE",
+      "status" : "VERIFIED",
+      "textAnchor" : "当事人应当按照约定全面履行自己的义务，并应当遵循诚信原则，根据合同的性质、目的和交易习惯履行通知、协助、保密等义务。"
+    }, {
+      "id" : "H-CONTRACT-1:RQ-2a33f78b-2dd0-3e10-bbf6-48d621dad780",
+      "rqIds" : [ "RQ-2a33f78b-2dd0-3e10-bbf6-48d621dad780" ],
+      "issueIds" : [ "AI-95986ee5-6b72-30e4-ba7a-9affcc488078" ],
+      "type" : "NORMATIVE",
+      "status" : "VERIFIED",
+      "textAnchor" : "当事人应当按照约定全面履行自己的义务，并应当遵循诚信原则，根据合同的性质、目的和交易习惯履行通知、协助、保密等义务。"
+    }, {
+      "id" : "H-CONTRACT-1:RQ-4c4e14ff-b9a8-3b7c-8c4c-8f454c42e624",
+      "rqIds" : [ "RQ-4c4e14ff-b9a8-3b7c-8c4c-8f454c42e624" ],
+      "issueIds" : [ "AI-09682bb2-8887-360c-b60a-c2b94e52cea1" ],
+      "type" : "NORMATIVE",
+      "status" : "VERIFIED",
+      "textAnchor" : "当事人应当按照约定全面履行自己的义务，并应当遵循诚信原则，根据合同的性质、目的和交易习惯履行通知、协助、保密等义务。"
+    } ],
+    "issueConclusions" : [ {
+      "id" : "IC-6a7e3190-6141-3b87-86e2-122a698957fe",
+      "issueId" : "AI-6a377ea7-a4ae-32b6-897f-5758212e69ae",
+      "supportingElementIds" : [ ],
+      "adverseElementIds" : [ "AE-b4700247-9071-34d3-9f04-0ce25c39d72b" ],
+      "authorityRefs" : [ "H-CONTRACT-1" ],
+      "counterAuthorityRefs" : [ "H-CONTRACT-1" ],
+      "evidenceGapIds" : [ "AE-b4700247-9071-34d3-9f04-0ce25c39d72b" ],
+      "conditions" : [ ],
+      "type" : "ADVERSE"
+    }, {
+      "id" : "IC-8a2ad853-6f52-31b6-ac82-caa5917dae2f",
+      "issueId" : "AI-e21d2572-3f5c-3591-97cf-7ba66a6b0601",
+      "supportingElementIds" : [ ],
+      "adverseElementIds" : [ "AE-84a47001-b991-31e8-a401-8cda1c61ba64" ],
+      "authorityRefs" : [ "H-CONTRACT-1" ],
+      "counterAuthorityRefs" : [ "H-CONTRACT-1" ],
+      "evidenceGapIds" : [ "AE-84a47001-b991-31e8-a401-8cda1c61ba64" ],
+      "conditions" : [ ],
+      "type" : "ADVERSE"
+    }, {
+      "id" : "IC-a66111a8-ad2a-3072-9749-0bc548dd5203",
+      "issueId" : "AI-4dfec346-e41a-3b31-aee3-c74978cf4b9d",
+      "supportingElementIds" : [ ],
+      "adverseElementIds" : [ "AE-056ae512-c81d-3f89-a61b-ca967f09d4ab" ],
+      "authorityRefs" : [ "H-CONTRACT-1" ],
+      "counterAuthorityRefs" : [ "H-CONTRACT-1" ],
+      "evidenceGapIds" : [ "AE-056ae512-c81d-3f89-a61b-ca967f09d4ab" ],
+      "conditions" : [ ],
+      "type" : "ADVERSE"
+    }, {
+      "id" : "IC-1311e50e-76a6-3d9b-b09a-87390c0f9f0a",
+      "issueId" : "AI-bf85a2da-5362-34cd-9d53-3bbf58171c3e",
+      "supportingElementIds" : [ ],
+      "adverseElementIds" : [ "AE-302c1b5a-ed5e-3665-8a75-883ddfed4c98" ],
+      "authorityRefs" : [ "H-CONTRACT-1" ],
+      "counterAuthorityRefs" : [ "H-CONTRACT-1" ],
+      "evidenceGapIds" : [ "AE-302c1b5a-ed5e-3665-8a75-883ddfed4c98" ],
+      "conditions" : [ ],
+      "type" : "ADVERSE"
+    }, {
+      "id" : "IC-b6242510-681b-3f48-b942-a2750ef07548",
+      "issueId" : "AI-97045059-c983-3941-8791-ab2960bd0d7f",
+      "supportingElementIds" : [ ],
+      "adverseElementIds" : [ "AE-441bd069-fda0-3a31-a306-1fd0d1b547f2" ],
+      "authorityRefs" : [ "H-CONTRACT-1" ],
+      "counterAuthorityRefs" : [ "H-CONTRACT-1" ],
+      "evidenceGapIds" : [ "AE-441bd069-fda0-3a31-a306-1fd0d1b547f2" ],
+      "conditions" : [ ],
+      "type" : "ADVERSE"
+    }, {
+      "id" : "IC-564da94e-3a02-38fb-8bde-cc32ac24efc1",
+      "issueId" : "AI-843ac93b-e2b9-3adf-b714-125ae63cda51",
+      "supportingElementIds" : [ ],
+      "adverseElementIds" : [ "AE-2fa139cf-2089-3954-85a3-3a47bd57b324" ],
+      "authorityRefs" : [ "H-CONTRACT-1" ],
+      "counterAuthorityRefs" : [ "H-CONTRACT-1" ],
+      "evidenceGapIds" : [ "AE-2fa139cf-2089-3954-85a3-3a47bd57b324" ],
+      "conditions" : [ ],
+      "type" : "ADVERSE"
+    }, {
+      "id" : "IC-dd33acfc-d8b5-30c3-a1c9-b2a4f6c67790",
+      "issueId" : "AI-83709aeb-af0e-32a7-9079-351231368a84",
+      "supportingElementIds" : [ ],
+      "adverseElementIds" : [ "AE-f5a851fb-43af-3884-9df8-768526da7939" ],
+      "authorityRefs" : [ "H-CONTRACT-1" ],
+      "counterAuthorityRefs" : [ "H-CONTRACT-1" ],
+      "evidenceGapIds" : [ "AE-f5a851fb-43af-3884-9df8-768526da7939" ],
+      "conditions" : [ ],
+      "type" : "ADVERSE"
+    }, {
+      "id" : "IC-a73806a7-ccbb-366a-a0b0-c726a247efbd",
+      "issueId" : "AI-89b52514-ea0e-36a6-a1de-3072e57cff28",
+      "supportingElementIds" : [ "AE-422d4df2-8915-313a-8c9c-17190fcaac6f" ],
+      "adverseElementIds" : [ ],
+      "authorityRefs" : [ "H-CONTRACT-1" ],
+      "counterAuthorityRefs" : [ "H-CONTRACT-1" ],
+      "evidenceGapIds" : [ ],
+      "conditions" : [ ],
+      "type" : "SUPPORTIVE"
+    }, {
+      "id" : "IC-e7863b81-f241-3a3d-8652-62f7fe87abe4",
+      "issueId" : "AI-95986ee5-6b72-30e4-ba7a-9affcc488078",
+      "supportingElementIds" : [ ],
+      "adverseElementIds" : [ "AE-9a5f1213-e576-36d6-9563-d862bb076ac0" ],
+      "authorityRefs" : [ "H-CONTRACT-1" ],
+      "counterAuthorityRefs" : [ ],
+      "evidenceGapIds" : [ "AE-9a5f1213-e576-36d6-9563-d862bb076ac0" ],
+      "conditions" : [ ],
+      "type" : "ADVERSE"
+    }, {
+      "id" : "IC-90a02e52-debd-3c2a-bf79-bb1d2cf578b2",
+      "issueId" : "AI-09682bb2-8887-360c-b60a-c2b94e52cea1",
+      "supportingElementIds" : [ ],
+      "adverseElementIds" : [ "AE-a7934bf4-fc42-34c6-91ce-417d004e7c08" ],
+      "authorityRefs" : [ "H-CONTRACT-1" ],
+      "counterAuthorityRefs" : [ ],
+      "evidenceGapIds" : [ "AE-a7934bf4-fc42-34c6-91ce-417d004e7c08" ],
+      "conditions" : [ ],
+      "type" : "ADVERSE"
+    }, {
+      "id" : "IC-4be3c4c3-93a0-38ae-b33a-57011288fab8",
+      "issueId" : "AI-00edf91a-891a-3c99-b95d-8b38c50019dd",
+      "supportingElementIds" : [ ],
+      "adverseElementIds" : [ "AE-41bb7bbc-0a08-3c4f-b51d-063d88cc8321" ],
+      "authorityRefs" : [ "H-CONTRACT-1" ],
+      "counterAuthorityRefs" : [ "H-CONTRACT-1" ],
+      "evidenceGapIds" : [ "AE-41bb7bbc-0a08-3c4f-b51d-063d88cc8321" ],
+      "conditions" : [ ],
+      "type" : "ADVERSE"
+    }, {
+      "id" : "IC-319effba-a27f-3e9f-b855-0be0b43a719e",
+      "issueId" : "AI-d944214b-ba40-3217-be46-f3f158355832",
+      "supportingElementIds" : [ ],
+      "adverseElementIds" : [ "AE-7bd809e0-e999-3177-a8db-b7f1ecd2c563" ],
+      "authorityRefs" : [ "H-CONTRACT-1" ],
+      "counterAuthorityRefs" : [ "H-CONTRACT-1" ],
+      "evidenceGapIds" : [ "AE-7bd809e0-e999-3177-a8db-b7f1ecd2c563" ],
+      "conditions" : [ ],
+      "type" : "ADVERSE"
+    }, {
+      "id" : "IC-aa82be79-9148-3330-bcac-7c5ba73b10bb",
+      "issueId" : "AI-a086875d-be3a-3418-bf15-a5d7a2181ef2",
+      "supportingElementIds" : [ ],
+      "adverseElementIds" : [ "AE-a182da9f-b63f-3af0-90de-084d4b1e16b8" ],
+      "authorityRefs" : [ "H-CONTRACT-1" ],
+      "counterAuthorityRefs" : [ "H-CONTRACT-1" ],
+      "evidenceGapIds" : [ "AE-a182da9f-b63f-3af0-90de-084d4b1e16b8" ],
+      "conditions" : [ ],
+      "type" : "ADVERSE"
+    }, {
+      "id" : "IC-9f2cde6b-43df-3833-a814-8d7a83eec108",
+      "issueId" : "AI-dbc57fb6-5b7e-38a3-a006-897317bc5721",
+      "supportingElementIds" : [ ],
+      "adverseElementIds" : [ "AE-a1fbe430-bd56-36d2-9a54-16d9c9ab8aad" ],
+      "authorityRefs" : [ "H-CONTRACT-1" ],
+      "counterAuthorityRefs" : [ "H-CONTRACT-1" ],
+      "evidenceGapIds" : [ "AE-a1fbe430-bd56-36d2-9a54-16d9c9ab8aad" ],
+      "conditions" : [ ],
+      "type" : "ADVERSE"
+    }, {
+      "id" : "IC-34b7e125-b709-36e8-a0c3-e9543a8561fd",
+      "issueId" : "AI-cc888d9c-8213-3b75-bbdf-368190c1a458",
+      "supportingElementIds" : [ ],
+      "adverseElementIds" : [ "AE-884e1320-c584-329b-96c2-df83c6c20117" ],
+      "authorityRefs" : [ "H-CONTRACT-1" ],
+      "counterAuthorityRefs" : [ "H-CONTRACT-1" ],
+      "evidenceGapIds" : [ "AE-884e1320-c584-329b-96c2-df83c6c20117" ],
+      "conditions" : [ ],
+      "type" : "ADVERSE"
+    }, {
+      "id" : "IC-b768d4ad-c3e7-34bc-b2a4-b7369ee88fa4",
+      "issueId" : "AI-2c7a855c-f9f3-32df-b9aa-b95c817b54b8",
+      "supportingElementIds" : [ ],
+      "adverseElementIds" : [ "AE-c0a8c6b5-e721-30c0-9bb4-51a3e2015af0" ],
+      "authorityRefs" : [ "H-CONTRACT-1" ],
+      "counterAuthorityRefs" : [ "H-CONTRACT-1" ],
+      "evidenceGapIds" : [ "AE-c0a8c6b5-e721-30c0-9bb4-51a3e2015af0" ],
+      "conditions" : [ ],
+      "type" : "ADVERSE"
+    }, {
+      "id" : "IC-5b9fd537-e327-3980-b72d-69966e0174d9",
+      "issueId" : "AI-c2fcb294-4fb6-33d3-89b0-89ec004ca51d",
+      "supportingElementIds" : [ ],
+      "adverseElementIds" : [ "AE-f0353728-b2f6-3b1c-9e31-a35d4f89a6ea" ],
+      "authorityRefs" : [ "H-CONTRACT-1" ],
+      "counterAuthorityRefs" : [ "H-CONTRACT-1" ],
+      "evidenceGapIds" : [ "AE-f0353728-b2f6-3b1c-9e31-a35d4f89a6ea" ],
+      "conditions" : [ ],
+      "type" : "ADVERSE"
+    }, {
+      "id" : "IC-820f38c2-6efc-3bce-84bd-1fe1ce96f76c",
+      "issueId" : "AI-9c5480e8-e929-3874-bc5c-ce10dd703658",
+      "supportingElementIds" : [ ],
+      "adverseElementIds" : [ "AE-0deca5d9-abb0-3345-9283-a144556a562a" ],
+      "authorityRefs" : [ "H-CONTRACT-1" ],
+      "counterAuthorityRefs" : [ ],
+      "evidenceGapIds" : [ "AE-0deca5d9-abb0-3345-9283-a144556a562a" ],
+      "conditions" : [ ],
+      "type" : "ADVERSE"
+    } ],
+    "evidenceGaps" : [ {
+      "id" : "contract-dispute-2:1:evidence:AP-4e26ebe9-4fb8-3f00-9b3f-63de4c61dacc",
+      "propositionId" : "AP-4e26ebe9-4fb8-3f00-9b3f-63de4c61dacc",
+      "elementIds" : [ ],
+      "gap" : "无关联要件：需先修复 proposition-element 关联",
+      "action" : "修复命题与要件关联后再制定补证动作",
+      "priority" : "CRITICAL"
+    }, {
+      "id" : "contract-dispute-2:1:evidence:AP-dc05606b-47ce-3c40-bfb1-7a7d07052b37",
+      "propositionId" : "AP-dc05606b-47ce-3c40-bfb1-7a7d07052b37",
+      "elementIds" : [ ],
+      "gap" : "无关联要件：需先修复 proposition-element 关联",
+      "action" : "修复命题与要件关联后再制定补证动作",
+      "priority" : "CRITICAL"
+    }, {
+      "id" : "contract-dispute-2:1:evidence:AP-6972b5d9-df18-38d7-9fe0-28dde33f6907",
+      "propositionId" : "AP-6972b5d9-df18-38d7-9fe0-28dde33f6907",
+      "elementIds" : [ ],
+      "gap" : "无关联要件：需先修复 proposition-element 关联",
+      "action" : "修复命题与要件关联后再制定补证动作",
+      "priority" : "CRITICAL"
+    } ],
+    "p11Blockers" : [ "P11_TAB_STATUS_MISSING", "P11_DANGLING_CANONICAL_REF", "COUNTERFACTUAL_SOLE_AUTHORITY_NOT_DOWNGRADED", "P11_AUTHORITY_TOPOLOGY_INVALID" ]
+  }
+}

@@ -1,0 +1,803 @@
+{
+  "schemaVersion" : "1.0",
+  "caseId" : "contract-dispute-3",
+  "domain" : "CONTRACT",
+  "scenarioCodes" : [ ],
+  "input" : {
+    "summary" : "侯某与刘某欠条借贷催收争议",
+    "analysisFocus" : "借款关系、欠条约定清偿期限及未偿还事实是否具备依据",
+    "ourRole" : "原告",
+    "goal" : "评估借贷返还请求并识别证据缺口",
+    "confirmedOcr" : [ {
+      "materialId" : "contract-dispute-3-iou",
+      "fileName" : "欠条.pdf",
+      "pages" : [ {
+        "pageNo" : 1,
+        "text" : "2023年12月26日至28日，被告刘某陆续向侯某借款共计130500元，并于2024年7月6日出具欠条一张，约定2024年8月8日前清偿全部欠款。",
+        "status" : "SUCCESS"
+      } ]
+    }, {
+      "materialId" : "contract-dispute-3-demand",
+      "fileName" : "催要说明.pdf",
+      "pages" : [ {
+        "pageNo" : 1,
+        "text" : "到期后，侯某多次要求刘某清偿欠款，但刘某一直拖延推诿，至今仍未偿还欠款。",
+        "status" : "SUCCESS"
+      } ]
+    } ]
+  },
+  "executionFixture" : {
+    "authorityHits" : [ {
+      "retrievalHitId" : "H-CONTRACT-3",
+      "authorityType" : "NORMATIVE",
+      "title" : "中华人民共和国民法典",
+      "articleOrCaseNo" : "第六百七十五条",
+      "effectiveStatus" : "现行有效",
+      "textAnchor" : "借款人应当按照约定的期限返还借款。对借款期限没有约定或者约定不明确，依据本法第五百一十条的规定仍不能确定的，借款人可以随时返还；贷款人可以催告借款人在合理期限内返还。"
+    } ],
+    "p11Mutations" : [ "DROP_CONCLUSION_AUTHORITY_TOPOLOGY" ]
+  },
+  "expected" : {
+    "p01Status" : "NOT_EVALUATED",
+    "sourceAnchors" : [ {
+      "anchorId" : "fld_6f44c18ee0754bcc",
+      "materialId" : "contract-dispute-3-iou",
+      "fileName" : "欠条.pdf",
+      "pageNo" : 1,
+      "quote" : "8日，被告刘某陆续向侯某借款共计130500元，并于2024年7月6日出具欠条"
+    }, {
+      "anchorId" : "74066b141d6316e08ff6a8b5b156820e0081d99e12f10402",
+      "materialId" : "contract-dispute-3-iou",
+      "fileName" : "欠条.pdf",
+      "pageNo" : 1,
+      "quote" : "2023年12月26日"
+    }, {
+      "anchorId" : "1f25823ab85353b386e1ea3c85a12a97290365a3a7ca425c",
+      "materialId" : "contract-dispute-3-iou",
+      "fileName" : "欠条.pdf",
+      "pageNo" : 1,
+      "quote" : "2024年7月6日"
+    }, {
+      "anchorId" : "1b1dc92d4f14ca28303ce94d16f914a5cd2c84a5fc551ff1",
+      "materialId" : "contract-dispute-3-iou",
+      "fileName" : "欠条.pdf",
+      "pageNo" : 1,
+      "quote" : "2024年8月8日"
+    } ],
+    "p02Fields" : [ {
+      "id" : "PF-AMOUNT-1",
+      "fieldType" : "AMOUNT",
+      "normalizedValue" : "130500元",
+      "pageNo" : 1,
+      "fileName" : "欠条.pdf",
+      "mustLocate" : true,
+      "presentInMaterial" : true
+    }, {
+      "id" : "PF-DATE-2",
+      "fieldType" : "DATE",
+      "normalizedValue" : "2023年12月26日",
+      "pageNo" : 1,
+      "fileName" : "欠条.pdf",
+      "mustLocate" : true,
+      "presentInMaterial" : true
+    }, {
+      "id" : "PF-DATE-3",
+      "fieldType" : "DATE",
+      "normalizedValue" : "2024年7月6日",
+      "pageNo" : 1,
+      "fileName" : "欠条.pdf",
+      "mustLocate" : true,
+      "presentInMaterial" : true
+    }, {
+      "id" : "PF-DATE-4",
+      "fieldType" : "DATE",
+      "normalizedValue" : "2024年8月8日",
+      "pageNo" : 1,
+      "fileName" : "欠条.pdf",
+      "mustLocate" : true,
+      "presentInMaterial" : true
+    } ],
+    "facts" : [ {
+      "id" : "CF-07d20f5c-0f2e-3eb8-98a2-1077b9f44aa4",
+      "sessionId" : "contract-dispute-3",
+      "subject" : "CASE",
+      "predicate" : "AMOUNT",
+      "object" : "130500元",
+      "time" : null,
+      "amount" : 130500,
+      "unit" : "元",
+      "status" : "PROVEN",
+      "revision" : "1",
+      "state" : "MATERIAL_PROVEN",
+      "anchorIds" : [ "fld_6f44c18ee0754bcc" ]
+    }, {
+      "id" : "CF-1f8f73b0-d51f-36da-90e7-d9ba64679a0e",
+      "sessionId" : "contract-dispute-3",
+      "subject" : "CASE",
+      "predicate" : "OTHER",
+      "object" : "原文日期",
+      "time" : "2023年12月26日",
+      "amount" : null,
+      "unit" : null,
+      "status" : "PROVEN",
+      "revision" : "1",
+      "state" : "MATERIAL_PROVEN",
+      "anchorIds" : [ "74066b141d6316e08ff6a8b5b156820e0081d99e12f10402" ]
+    }, {
+      "id" : "CF-70a3f9cf-07f5-3742-b4e6-0ad5c109d917",
+      "sessionId" : "contract-dispute-3",
+      "subject" : "CASE",
+      "predicate" : "OTHER",
+      "object" : "原文日期",
+      "time" : "2024年7月6日",
+      "amount" : null,
+      "unit" : null,
+      "status" : "PROVEN",
+      "revision" : "1",
+      "state" : "MATERIAL_PROVEN",
+      "anchorIds" : [ "1f25823ab85353b386e1ea3c85a12a97290365a3a7ca425c" ]
+    }, {
+      "id" : "CF-3df99534-695e-36f5-8d25-31949e3c559b",
+      "sessionId" : "contract-dispute-3",
+      "subject" : "CASE",
+      "predicate" : "OTHER",
+      "object" : "原文日期",
+      "time" : "2024年8月8日",
+      "amount" : null,
+      "unit" : null,
+      "status" : "PROVEN",
+      "revision" : "1",
+      "state" : "MATERIAL_PROVEN",
+      "anchorIds" : [ "1b1dc92d4f14ca28303ce94d16f914a5cd2c84a5fc551ff1" ]
+    } ],
+    "propositions" : [ {
+      "id" : "AP-e32a7583-c5eb-33ae-8efe-cb4f700c822b",
+      "state" : "SUPPORTED",
+      "supportingFactIds" : [ "CF-07d20f5c-0f2e-3eb8-98a2-1077b9f44aa4" ],
+      "adverseFactIds" : [ ],
+      "evidenceIds" : [ "fld_6f44c18ee0754bcc" ]
+    }, {
+      "id" : "AP-af1d122e-7a81-33e3-95e4-38f69ffc8388",
+      "state" : "SUPPORTED",
+      "supportingFactIds" : [ "CF-1f8f73b0-d51f-36da-90e7-d9ba64679a0e" ],
+      "adverseFactIds" : [ ],
+      "evidenceIds" : [ "74066b141d6316e08ff6a8b5b156820e0081d99e12f10402" ]
+    }, {
+      "id" : "AP-29d8ef76-b79c-3515-bec3-fcae3c70e594",
+      "state" : "SUPPORTED",
+      "supportingFactIds" : [ "CF-70a3f9cf-07f5-3742-b4e6-0ad5c109d917" ],
+      "adverseFactIds" : [ ],
+      "evidenceIds" : [ "1f25823ab85353b386e1ea3c85a12a97290365a3a7ca425c" ]
+    }, {
+      "id" : "AP-4bfff5b0-631e-3ed5-a6d3-ede4bbd9147e",
+      "state" : "SUPPORTED",
+      "supportingFactIds" : [ "CF-3df99534-695e-36f5-8d25-31949e3c559b" ],
+      "adverseFactIds" : [ ],
+      "evidenceIds" : [ "1b1dc92d4f14ca28303ce94d16f914a5cd2c84a5fc551ff1" ]
+    } ],
+    "elements" : [ {
+      "id" : "AE-7db668c8-95d4-34fc-8cb1-758d979061c6",
+      "code" : "CONTRACT_RELATION",
+      "state" : "UNSUPPORTED",
+      "propositionIds" : [ ],
+      "supportingFactIds" : [ ],
+      "adverseFactIds" : [ ],
+      "contestedFactIds" : [ ],
+      "evidenceIds" : [ ]
+    }, {
+      "id" : "AE-cd8c2c31-9af9-3d2a-8063-b0765579ffdc",
+      "code" : "FORMATION",
+      "state" : "UNSUPPORTED",
+      "propositionIds" : [ ],
+      "supportingFactIds" : [ ],
+      "adverseFactIds" : [ ],
+      "contestedFactIds" : [ ],
+      "evidenceIds" : [ ]
+    }, {
+      "id" : "AE-917246d4-76ff-3a44-aa6a-746b6a387052",
+      "code" : "VALIDITY",
+      "state" : "UNSUPPORTED",
+      "propositionIds" : [ ],
+      "supportingFactIds" : [ ],
+      "adverseFactIds" : [ ],
+      "contestedFactIds" : [ ],
+      "evidenceIds" : [ ]
+    }, {
+      "id" : "AE-3119bb22-0b68-353b-986f-85623d077153",
+      "code" : "PRIMARY_OBLIGATION",
+      "state" : "UNSUPPORTED",
+      "propositionIds" : [ ],
+      "supportingFactIds" : [ ],
+      "adverseFactIds" : [ ],
+      "contestedFactIds" : [ ],
+      "evidenceIds" : [ ]
+    }, {
+      "id" : "AE-24d1ff34-b858-3d19-9425-9987a438b124",
+      "code" : "PERFORMANCE",
+      "state" : "UNSUPPORTED",
+      "propositionIds" : [ ],
+      "supportingFactIds" : [ ],
+      "adverseFactIds" : [ ],
+      "contestedFactIds" : [ ],
+      "evidenceIds" : [ ]
+    }, {
+      "id" : "AE-2b4ef7a2-60ea-38cd-a9ab-dde39996ea6c",
+      "code" : "OBLIGATION_TRIGGER",
+      "state" : "UNSUPPORTED",
+      "propositionIds" : [ ],
+      "supportingFactIds" : [ ],
+      "adverseFactIds" : [ ],
+      "contestedFactIds" : [ ],
+      "evidenceIds" : [ ]
+    }, {
+      "id" : "AE-ea5803ee-67c4-31dc-8b60-1cd0415870eb",
+      "code" : "BREACH",
+      "state" : "UNSUPPORTED",
+      "propositionIds" : [ ],
+      "supportingFactIds" : [ ],
+      "adverseFactIds" : [ ],
+      "contestedFactIds" : [ ],
+      "evidenceIds" : [ ]
+    }, {
+      "id" : "AE-8d579a33-77ab-31ae-9bc9-6003ceeb4177",
+      "code" : "DEFENCE_EXEMPTION",
+      "state" : "UNSUPPORTED",
+      "propositionIds" : [ ],
+      "supportingFactIds" : [ ],
+      "adverseFactIds" : [ ],
+      "contestedFactIds" : [ ],
+      "evidenceIds" : [ ]
+    }, {
+      "id" : "AE-40b6f47b-ab8d-3277-9482-4a8f24ac856d",
+      "code" : "LOSS",
+      "state" : "UNSUPPORTED",
+      "propositionIds" : [ ],
+      "supportingFactIds" : [ ],
+      "adverseFactIds" : [ ],
+      "contestedFactIds" : [ ],
+      "evidenceIds" : [ ]
+    }, {
+      "id" : "AE-7db47e8c-4580-3639-b037-99b27221c90f",
+      "code" : "CONTRACT_CAUSATION",
+      "state" : "UNSUPPORTED",
+      "propositionIds" : [ ],
+      "supportingFactIds" : [ ],
+      "adverseFactIds" : [ ],
+      "contestedFactIds" : [ ],
+      "evidenceIds" : [ ]
+    }, {
+      "id" : "AE-0913953e-8a75-3174-a780-8f792d448b4f",
+      "code" : "LIABILITY_SCOPE",
+      "state" : "UNSUPPORTED",
+      "propositionIds" : [ ],
+      "supportingFactIds" : [ ],
+      "adverseFactIds" : [ ],
+      "contestedFactIds" : [ ],
+      "evidenceIds" : [ ]
+    }, {
+      "id" : "AE-22b00d76-9866-361d-b7f8-c75c18dbe911",
+      "code" : "LIMITATION_PROCEDURE",
+      "state" : "UNSUPPORTED",
+      "propositionIds" : [ ],
+      "supportingFactIds" : [ ],
+      "adverseFactIds" : [ ],
+      "contestedFactIds" : [ ],
+      "evidenceIds" : [ ]
+    } ],
+    "issues" : [ {
+      "id" : "AI-5d586320-81e3-3616-942e-0bf433866268",
+      "elementIds" : [ "AE-7db668c8-95d4-34fc-8cb1-758d979061c6" ],
+      "elementCodes" : [ "CONTRACT_RELATION" ],
+      "status" : "ACTIVE",
+      "required" : true
+    }, {
+      "id" : "AI-6a008d9e-b602-3001-91c4-44b296ef94bf",
+      "elementIds" : [ "AE-cd8c2c31-9af9-3d2a-8063-b0765579ffdc" ],
+      "elementCodes" : [ "FORMATION" ],
+      "status" : "ACTIVE",
+      "required" : true
+    }, {
+      "id" : "AI-8c0c16b4-6666-3a33-bab4-1602ce024077",
+      "elementIds" : [ "AE-917246d4-76ff-3a44-aa6a-746b6a387052" ],
+      "elementCodes" : [ "VALIDITY" ],
+      "status" : "ACTIVE",
+      "required" : true
+    }, {
+      "id" : "AI-df06bc0f-4396-3991-b782-f02d9f9caaf3",
+      "elementIds" : [ "AE-3119bb22-0b68-353b-986f-85623d077153" ],
+      "elementCodes" : [ "PRIMARY_OBLIGATION" ],
+      "status" : "ACTIVE",
+      "required" : true
+    }, {
+      "id" : "AI-201ce114-f913-3af6-b07d-2ab5161b18fa",
+      "elementIds" : [ "AE-24d1ff34-b858-3d19-9425-9987a438b124" ],
+      "elementCodes" : [ "PERFORMANCE" ],
+      "status" : "ACTIVE",
+      "required" : true
+    }, {
+      "id" : "AI-4a54c174-bd1f-3bed-ad0f-c4269f54a83a",
+      "elementIds" : [ "AE-2b4ef7a2-60ea-38cd-a9ab-dde39996ea6c" ],
+      "elementCodes" : [ "OBLIGATION_TRIGGER" ],
+      "status" : "ACTIVE",
+      "required" : true
+    }, {
+      "id" : "AI-550895b0-fb83-3e54-ac2b-8fb0a890b4ea",
+      "elementIds" : [ "AE-ea5803ee-67c4-31dc-8b60-1cd0415870eb" ],
+      "elementCodes" : [ "BREACH" ],
+      "status" : "ACTIVE",
+      "required" : true
+    }, {
+      "id" : "AI-020e6900-6dc3-34c3-8743-136a3e80bc1c",
+      "elementIds" : [ "AE-8d579a33-77ab-31ae-9bc9-6003ceeb4177" ],
+      "elementCodes" : [ "DEFENCE_EXEMPTION" ],
+      "status" : "ACTIVE",
+      "required" : true
+    }, {
+      "id" : "AI-61f500b8-e4ca-3dbf-bf9d-ac6dc969b588",
+      "elementIds" : [ "AE-40b6f47b-ab8d-3277-9482-4a8f24ac856d" ],
+      "elementCodes" : [ "LOSS" ],
+      "status" : "ACTIVE",
+      "required" : true
+    }, {
+      "id" : "AI-f0c18d8f-a0a0-3b17-af0d-c930a7808445",
+      "elementIds" : [ "AE-7db47e8c-4580-3639-b037-99b27221c90f" ],
+      "elementCodes" : [ "CONTRACT_CAUSATION" ],
+      "status" : "ACTIVE",
+      "required" : true
+    }, {
+      "id" : "AI-36acac1b-2d8a-3842-bebc-d94a673c12aa",
+      "elementIds" : [ "AE-0913953e-8a75-3174-a780-8f792d448b4f" ],
+      "elementCodes" : [ "LIABILITY_SCOPE" ],
+      "status" : "ACTIVE",
+      "required" : true
+    }, {
+      "id" : "AI-1e92581b-1b84-376c-aa36-aac5cabaa4e1",
+      "elementIds" : [ "AE-22b00d76-9866-361d-b7f8-c75c18dbe911" ],
+      "elementCodes" : [ "LIMITATION_PROCEDURE" ],
+      "status" : "ACTIVE",
+      "required" : true
+    } ],
+    "forbiddenIssueElementCodes" : [ "SALE_PRICE" ],
+    "researchQuestions" : [ {
+      "id" : "RQ-329638e2-49d9-3487-b24e-fb3fc8a0c1da",
+      "issueIds" : [ "AI-5d586320-81e3-3616-942e-0bf433866268" ],
+      "type" : "PRIMARY",
+      "coverageStatus" : "PARTIAL"
+    }, {
+      "id" : "RQ-04bf27b1-e5ca-3676-a09d-bac8c64d7166",
+      "issueIds" : [ "AI-5d586320-81e3-3616-942e-0bf433866268" ],
+      "type" : "COUNTER",
+      "coverageStatus" : "PARTIAL"
+    }, {
+      "id" : "RQ-920790d3-05a2-3347-9272-6ceaa9995f20",
+      "issueIds" : [ "AI-6a008d9e-b602-3001-91c4-44b296ef94bf" ],
+      "type" : "PRIMARY",
+      "coverageStatus" : "PARTIAL"
+    }, {
+      "id" : "RQ-d877dab7-4b32-3af2-b3d1-c27257e0f74a",
+      "issueIds" : [ "AI-6a008d9e-b602-3001-91c4-44b296ef94bf" ],
+      "type" : "COUNTER",
+      "coverageStatus" : "PARTIAL"
+    }, {
+      "id" : "RQ-a2babddf-8af2-3fd9-a861-c70890b6f7a2",
+      "issueIds" : [ "AI-8c0c16b4-6666-3a33-bab4-1602ce024077" ],
+      "type" : "PRIMARY",
+      "coverageStatus" : "PARTIAL"
+    }, {
+      "id" : "RQ-91195de9-9a14-3bc7-918d-c4b35edfe354",
+      "issueIds" : [ "AI-8c0c16b4-6666-3a33-bab4-1602ce024077" ],
+      "type" : "COUNTER",
+      "coverageStatus" : "PARTIAL"
+    }, {
+      "id" : "RQ-652ad590-0643-368f-90fb-e69cb95891ce",
+      "issueIds" : [ "AI-df06bc0f-4396-3991-b782-f02d9f9caaf3" ],
+      "type" : "PRIMARY",
+      "coverageStatus" : "PARTIAL"
+    }, {
+      "id" : "RQ-fc442766-3733-3c85-a229-e317d2f7470e",
+      "issueIds" : [ "AI-df06bc0f-4396-3991-b782-f02d9f9caaf3" ],
+      "type" : "COUNTER",
+      "coverageStatus" : "PARTIAL"
+    }, {
+      "id" : "RQ-d492e0b4-5a19-3666-93f4-d99b0e403108",
+      "issueIds" : [ "AI-201ce114-f913-3af6-b07d-2ab5161b18fa" ],
+      "type" : "PRIMARY",
+      "coverageStatus" : "PARTIAL"
+    }, {
+      "id" : "RQ-7c02db9a-980d-3602-90b3-7a864391ad99",
+      "issueIds" : [ "AI-201ce114-f913-3af6-b07d-2ab5161b18fa" ],
+      "type" : "COUNTER",
+      "coverageStatus" : "PARTIAL"
+    }, {
+      "id" : "RQ-a276523f-34ba-3d3b-aca2-09327f93cf1a",
+      "issueIds" : [ "AI-4a54c174-bd1f-3bed-ad0f-c4269f54a83a" ],
+      "type" : "PRIMARY",
+      "coverageStatus" : "PARTIAL"
+    }, {
+      "id" : "RQ-356b82e8-e18e-3ac6-88ab-6de62a248179",
+      "issueIds" : [ "AI-4a54c174-bd1f-3bed-ad0f-c4269f54a83a" ],
+      "type" : "COUNTER",
+      "coverageStatus" : "PARTIAL"
+    }, {
+      "id" : "RQ-f06fb4b8-1771-39d6-a540-60e4e1f410c8",
+      "issueIds" : [ "AI-550895b0-fb83-3e54-ac2b-8fb0a890b4ea" ],
+      "type" : "PRIMARY",
+      "coverageStatus" : "PARTIAL"
+    }, {
+      "id" : "RQ-4803ee52-241e-30eb-a088-80ae2b00b03a",
+      "issueIds" : [ "AI-550895b0-fb83-3e54-ac2b-8fb0a890b4ea" ],
+      "type" : "COUNTER",
+      "coverageStatus" : "PARTIAL"
+    }, {
+      "id" : "RQ-6cf38852-b504-353a-adda-de3be7d7b7ba",
+      "issueIds" : [ "AI-020e6900-6dc3-34c3-8743-136a3e80bc1c" ],
+      "type" : "PRIMARY",
+      "coverageStatus" : "PARTIAL"
+    }, {
+      "id" : "RQ-3b2b8107-60f7-3942-a3e0-aeb4b13efd9b",
+      "issueIds" : [ "AI-020e6900-6dc3-34c3-8743-136a3e80bc1c" ],
+      "type" : "COUNTER",
+      "coverageStatus" : "PARTIAL"
+    }, {
+      "id" : "RQ-00862f5f-50ba-3c5e-b91e-6591376e6423",
+      "issueIds" : [ "AI-020e6900-6dc3-34c3-8743-136a3e80bc1c" ],
+      "type" : "EXCEPTION",
+      "coverageStatus" : "PARTIAL"
+    }, {
+      "id" : "RQ-915ecf71-ef9b-31c9-ba4d-ea023983bb32",
+      "issueIds" : [ "AI-61f500b8-e4ca-3dbf-bf9d-ac6dc969b588" ],
+      "type" : "PRIMARY",
+      "coverageStatus" : "PARTIAL"
+    }, {
+      "id" : "RQ-d2986d59-6d04-35be-a2ac-5dcb0449a9ca",
+      "issueIds" : [ "AI-61f500b8-e4ca-3dbf-bf9d-ac6dc969b588" ],
+      "type" : "COUNTER",
+      "coverageStatus" : "PARTIAL"
+    }, {
+      "id" : "RQ-def140d1-c4b0-3c7a-8976-6d7a8e922a9d",
+      "issueIds" : [ "AI-f0c18d8f-a0a0-3b17-af0d-c930a7808445" ],
+      "type" : "PRIMARY",
+      "coverageStatus" : "PARTIAL"
+    }, {
+      "id" : "RQ-53e06161-0d69-3634-a160-abe49dfea1e2",
+      "issueIds" : [ "AI-f0c18d8f-a0a0-3b17-af0d-c930a7808445" ],
+      "type" : "COUNTER",
+      "coverageStatus" : "PARTIAL"
+    }, {
+      "id" : "RQ-21382772-608a-3c4f-9fa9-c62487257364",
+      "issueIds" : [ "AI-36acac1b-2d8a-3842-bebc-d94a673c12aa" ],
+      "type" : "PRIMARY",
+      "coverageStatus" : "PARTIAL"
+    }, {
+      "id" : "RQ-93974065-cf3c-302d-83d9-c9d8ab8b4207",
+      "issueIds" : [ "AI-36acac1b-2d8a-3842-bebc-d94a673c12aa" ],
+      "type" : "COUNTER",
+      "coverageStatus" : "PARTIAL"
+    }, {
+      "id" : "RQ-62f267aa-a3c2-3ad5-ae98-87e14e53ccf3",
+      "issueIds" : [ "AI-1e92581b-1b84-376c-aa36-aac5cabaa4e1" ],
+      "type" : "PRIMARY",
+      "coverageStatus" : "PARTIAL"
+    } ],
+    "authorities" : [ {
+      "id" : "H-CONTRACT-3:RQ-329638e2-49d9-3487-b24e-fb3fc8a0c1da",
+      "rqIds" : [ "RQ-329638e2-49d9-3487-b24e-fb3fc8a0c1da" ],
+      "issueIds" : [ "AI-5d586320-81e3-3616-942e-0bf433866268" ],
+      "type" : "NORMATIVE",
+      "status" : "VERIFIED",
+      "textAnchor" : "借款人应当按照约定的期限返还借款。对借款期限没有约定或者约定不明确，依据本法第五百一十条的规定仍不能确定的，借款人可以随时返还；贷款人可以催告借款人在合理期限内返还。"
+    }, {
+      "id" : "H-CONTRACT-3:RQ-04bf27b1-e5ca-3676-a09d-bac8c64d7166",
+      "rqIds" : [ "RQ-04bf27b1-e5ca-3676-a09d-bac8c64d7166" ],
+      "issueIds" : [ "AI-5d586320-81e3-3616-942e-0bf433866268" ],
+      "type" : "NORMATIVE",
+      "status" : "VERIFIED",
+      "textAnchor" : "借款人应当按照约定的期限返还借款。对借款期限没有约定或者约定不明确，依据本法第五百一十条的规定仍不能确定的，借款人可以随时返还；贷款人可以催告借款人在合理期限内返还。"
+    }, {
+      "id" : "H-CONTRACT-3:RQ-920790d3-05a2-3347-9272-6ceaa9995f20",
+      "rqIds" : [ "RQ-920790d3-05a2-3347-9272-6ceaa9995f20" ],
+      "issueIds" : [ "AI-6a008d9e-b602-3001-91c4-44b296ef94bf" ],
+      "type" : "NORMATIVE",
+      "status" : "VERIFIED",
+      "textAnchor" : "借款人应当按照约定的期限返还借款。对借款期限没有约定或者约定不明确，依据本法第五百一十条的规定仍不能确定的，借款人可以随时返还；贷款人可以催告借款人在合理期限内返还。"
+    }, {
+      "id" : "H-CONTRACT-3:RQ-d877dab7-4b32-3af2-b3d1-c27257e0f74a",
+      "rqIds" : [ "RQ-d877dab7-4b32-3af2-b3d1-c27257e0f74a" ],
+      "issueIds" : [ "AI-6a008d9e-b602-3001-91c4-44b296ef94bf" ],
+      "type" : "NORMATIVE",
+      "status" : "VERIFIED",
+      "textAnchor" : "借款人应当按照约定的期限返还借款。对借款期限没有约定或者约定不明确，依据本法第五百一十条的规定仍不能确定的，借款人可以随时返还；贷款人可以催告借款人在合理期限内返还。"
+    }, {
+      "id" : "H-CONTRACT-3:RQ-a2babddf-8af2-3fd9-a861-c70890b6f7a2",
+      "rqIds" : [ "RQ-a2babddf-8af2-3fd9-a861-c70890b6f7a2" ],
+      "issueIds" : [ "AI-8c0c16b4-6666-3a33-bab4-1602ce024077" ],
+      "type" : "NORMATIVE",
+      "status" : "VERIFIED",
+      "textAnchor" : "借款人应当按照约定的期限返还借款。对借款期限没有约定或者约定不明确，依据本法第五百一十条的规定仍不能确定的，借款人可以随时返还；贷款人可以催告借款人在合理期限内返还。"
+    }, {
+      "id" : "H-CONTRACT-3:RQ-91195de9-9a14-3bc7-918d-c4b35edfe354",
+      "rqIds" : [ "RQ-91195de9-9a14-3bc7-918d-c4b35edfe354" ],
+      "issueIds" : [ "AI-8c0c16b4-6666-3a33-bab4-1602ce024077" ],
+      "type" : "NORMATIVE",
+      "status" : "VERIFIED",
+      "textAnchor" : "借款人应当按照约定的期限返还借款。对借款期限没有约定或者约定不明确，依据本法第五百一十条的规定仍不能确定的，借款人可以随时返还；贷款人可以催告借款人在合理期限内返还。"
+    }, {
+      "id" : "H-CONTRACT-3:RQ-652ad590-0643-368f-90fb-e69cb95891ce",
+      "rqIds" : [ "RQ-652ad590-0643-368f-90fb-e69cb95891ce" ],
+      "issueIds" : [ "AI-df06bc0f-4396-3991-b782-f02d9f9caaf3" ],
+      "type" : "NORMATIVE",
+      "status" : "VERIFIED",
+      "textAnchor" : "借款人应当按照约定的期限返还借款。对借款期限没有约定或者约定不明确，依据本法第五百一十条的规定仍不能确定的，借款人可以随时返还；贷款人可以催告借款人在合理期限内返还。"
+    }, {
+      "id" : "H-CONTRACT-3:RQ-fc442766-3733-3c85-a229-e317d2f7470e",
+      "rqIds" : [ "RQ-fc442766-3733-3c85-a229-e317d2f7470e" ],
+      "issueIds" : [ "AI-df06bc0f-4396-3991-b782-f02d9f9caaf3" ],
+      "type" : "NORMATIVE",
+      "status" : "VERIFIED",
+      "textAnchor" : "借款人应当按照约定的期限返还借款。对借款期限没有约定或者约定不明确，依据本法第五百一十条的规定仍不能确定的，借款人可以随时返还；贷款人可以催告借款人在合理期限内返还。"
+    }, {
+      "id" : "H-CONTRACT-3:RQ-d492e0b4-5a19-3666-93f4-d99b0e403108",
+      "rqIds" : [ "RQ-d492e0b4-5a19-3666-93f4-d99b0e403108" ],
+      "issueIds" : [ "AI-201ce114-f913-3af6-b07d-2ab5161b18fa" ],
+      "type" : "NORMATIVE",
+      "status" : "VERIFIED",
+      "textAnchor" : "借款人应当按照约定的期限返还借款。对借款期限没有约定或者约定不明确，依据本法第五百一十条的规定仍不能确定的，借款人可以随时返还；贷款人可以催告借款人在合理期限内返还。"
+    }, {
+      "id" : "H-CONTRACT-3:RQ-7c02db9a-980d-3602-90b3-7a864391ad99",
+      "rqIds" : [ "RQ-7c02db9a-980d-3602-90b3-7a864391ad99" ],
+      "issueIds" : [ "AI-201ce114-f913-3af6-b07d-2ab5161b18fa" ],
+      "type" : "NORMATIVE",
+      "status" : "VERIFIED",
+      "textAnchor" : "借款人应当按照约定的期限返还借款。对借款期限没有约定或者约定不明确，依据本法第五百一十条的规定仍不能确定的，借款人可以随时返还；贷款人可以催告借款人在合理期限内返还。"
+    }, {
+      "id" : "H-CONTRACT-3:RQ-a276523f-34ba-3d3b-aca2-09327f93cf1a",
+      "rqIds" : [ "RQ-a276523f-34ba-3d3b-aca2-09327f93cf1a" ],
+      "issueIds" : [ "AI-4a54c174-bd1f-3bed-ad0f-c4269f54a83a" ],
+      "type" : "NORMATIVE",
+      "status" : "VERIFIED",
+      "textAnchor" : "借款人应当按照约定的期限返还借款。对借款期限没有约定或者约定不明确，依据本法第五百一十条的规定仍不能确定的，借款人可以随时返还；贷款人可以催告借款人在合理期限内返还。"
+    }, {
+      "id" : "H-CONTRACT-3:RQ-356b82e8-e18e-3ac6-88ab-6de62a248179",
+      "rqIds" : [ "RQ-356b82e8-e18e-3ac6-88ab-6de62a248179" ],
+      "issueIds" : [ "AI-4a54c174-bd1f-3bed-ad0f-c4269f54a83a" ],
+      "type" : "NORMATIVE",
+      "status" : "VERIFIED",
+      "textAnchor" : "借款人应当按照约定的期限返还借款。对借款期限没有约定或者约定不明确，依据本法第五百一十条的规定仍不能确定的，借款人可以随时返还；贷款人可以催告借款人在合理期限内返还。"
+    }, {
+      "id" : "H-CONTRACT-3:RQ-f06fb4b8-1771-39d6-a540-60e4e1f410c8",
+      "rqIds" : [ "RQ-f06fb4b8-1771-39d6-a540-60e4e1f410c8" ],
+      "issueIds" : [ "AI-550895b0-fb83-3e54-ac2b-8fb0a890b4ea" ],
+      "type" : "NORMATIVE",
+      "status" : "VERIFIED",
+      "textAnchor" : "借款人应当按照约定的期限返还借款。对借款期限没有约定或者约定不明确，依据本法第五百一十条的规定仍不能确定的，借款人可以随时返还；贷款人可以催告借款人在合理期限内返还。"
+    }, {
+      "id" : "H-CONTRACT-3:RQ-4803ee52-241e-30eb-a088-80ae2b00b03a",
+      "rqIds" : [ "RQ-4803ee52-241e-30eb-a088-80ae2b00b03a" ],
+      "issueIds" : [ "AI-550895b0-fb83-3e54-ac2b-8fb0a890b4ea" ],
+      "type" : "NORMATIVE",
+      "status" : "VERIFIED",
+      "textAnchor" : "借款人应当按照约定的期限返还借款。对借款期限没有约定或者约定不明确，依据本法第五百一十条的规定仍不能确定的，借款人可以随时返还；贷款人可以催告借款人在合理期限内返还。"
+    }, {
+      "id" : "H-CONTRACT-3:RQ-6cf38852-b504-353a-adda-de3be7d7b7ba",
+      "rqIds" : [ "RQ-6cf38852-b504-353a-adda-de3be7d7b7ba" ],
+      "issueIds" : [ "AI-020e6900-6dc3-34c3-8743-136a3e80bc1c" ],
+      "type" : "NORMATIVE",
+      "status" : "VERIFIED",
+      "textAnchor" : "借款人应当按照约定的期限返还借款。对借款期限没有约定或者约定不明确，依据本法第五百一十条的规定仍不能确定的，借款人可以随时返还；贷款人可以催告借款人在合理期限内返还。"
+    }, {
+      "id" : "H-CONTRACT-3:RQ-3b2b8107-60f7-3942-a3e0-aeb4b13efd9b",
+      "rqIds" : [ "RQ-3b2b8107-60f7-3942-a3e0-aeb4b13efd9b" ],
+      "issueIds" : [ "AI-020e6900-6dc3-34c3-8743-136a3e80bc1c" ],
+      "type" : "NORMATIVE",
+      "status" : "VERIFIED",
+      "textAnchor" : "借款人应当按照约定的期限返还借款。对借款期限没有约定或者约定不明确，依据本法第五百一十条的规定仍不能确定的，借款人可以随时返还；贷款人可以催告借款人在合理期限内返还。"
+    }, {
+      "id" : "H-CONTRACT-3:RQ-00862f5f-50ba-3c5e-b91e-6591376e6423",
+      "rqIds" : [ "RQ-00862f5f-50ba-3c5e-b91e-6591376e6423" ],
+      "issueIds" : [ "AI-020e6900-6dc3-34c3-8743-136a3e80bc1c" ],
+      "type" : "NORMATIVE",
+      "status" : "VERIFIED",
+      "textAnchor" : "借款人应当按照约定的期限返还借款。对借款期限没有约定或者约定不明确，依据本法第五百一十条的规定仍不能确定的，借款人可以随时返还；贷款人可以催告借款人在合理期限内返还。"
+    }, {
+      "id" : "H-CONTRACT-3:RQ-915ecf71-ef9b-31c9-ba4d-ea023983bb32",
+      "rqIds" : [ "RQ-915ecf71-ef9b-31c9-ba4d-ea023983bb32" ],
+      "issueIds" : [ "AI-61f500b8-e4ca-3dbf-bf9d-ac6dc969b588" ],
+      "type" : "NORMATIVE",
+      "status" : "VERIFIED",
+      "textAnchor" : "借款人应当按照约定的期限返还借款。对借款期限没有约定或者约定不明确，依据本法第五百一十条的规定仍不能确定的，借款人可以随时返还；贷款人可以催告借款人在合理期限内返还。"
+    }, {
+      "id" : "H-CONTRACT-3:RQ-d2986d59-6d04-35be-a2ac-5dcb0449a9ca",
+      "rqIds" : [ "RQ-d2986d59-6d04-35be-a2ac-5dcb0449a9ca" ],
+      "issueIds" : [ "AI-61f500b8-e4ca-3dbf-bf9d-ac6dc969b588" ],
+      "type" : "NORMATIVE",
+      "status" : "VERIFIED",
+      "textAnchor" : "借款人应当按照约定的期限返还借款。对借款期限没有约定或者约定不明确，依据本法第五百一十条的规定仍不能确定的，借款人可以随时返还；贷款人可以催告借款人在合理期限内返还。"
+    }, {
+      "id" : "H-CONTRACT-3:RQ-def140d1-c4b0-3c7a-8976-6d7a8e922a9d",
+      "rqIds" : [ "RQ-def140d1-c4b0-3c7a-8976-6d7a8e922a9d" ],
+      "issueIds" : [ "AI-f0c18d8f-a0a0-3b17-af0d-c930a7808445" ],
+      "type" : "NORMATIVE",
+      "status" : "VERIFIED",
+      "textAnchor" : "借款人应当按照约定的期限返还借款。对借款期限没有约定或者约定不明确，依据本法第五百一十条的规定仍不能确定的，借款人可以随时返还；贷款人可以催告借款人在合理期限内返还。"
+    }, {
+      "id" : "H-CONTRACT-3:RQ-53e06161-0d69-3634-a160-abe49dfea1e2",
+      "rqIds" : [ "RQ-53e06161-0d69-3634-a160-abe49dfea1e2" ],
+      "issueIds" : [ "AI-f0c18d8f-a0a0-3b17-af0d-c930a7808445" ],
+      "type" : "NORMATIVE",
+      "status" : "VERIFIED",
+      "textAnchor" : "借款人应当按照约定的期限返还借款。对借款期限没有约定或者约定不明确，依据本法第五百一十条的规定仍不能确定的，借款人可以随时返还；贷款人可以催告借款人在合理期限内返还。"
+    }, {
+      "id" : "H-CONTRACT-3:RQ-21382772-608a-3c4f-9fa9-c62487257364",
+      "rqIds" : [ "RQ-21382772-608a-3c4f-9fa9-c62487257364" ],
+      "issueIds" : [ "AI-36acac1b-2d8a-3842-bebc-d94a673c12aa" ],
+      "type" : "NORMATIVE",
+      "status" : "VERIFIED",
+      "textAnchor" : "借款人应当按照约定的期限返还借款。对借款期限没有约定或者约定不明确，依据本法第五百一十条的规定仍不能确定的，借款人可以随时返还；贷款人可以催告借款人在合理期限内返还。"
+    }, {
+      "id" : "H-CONTRACT-3:RQ-93974065-cf3c-302d-83d9-c9d8ab8b4207",
+      "rqIds" : [ "RQ-93974065-cf3c-302d-83d9-c9d8ab8b4207" ],
+      "issueIds" : [ "AI-36acac1b-2d8a-3842-bebc-d94a673c12aa" ],
+      "type" : "NORMATIVE",
+      "status" : "VERIFIED",
+      "textAnchor" : "借款人应当按照约定的期限返还借款。对借款期限没有约定或者约定不明确，依据本法第五百一十条的规定仍不能确定的，借款人可以随时返还；贷款人可以催告借款人在合理期限内返还。"
+    }, {
+      "id" : "H-CONTRACT-3:RQ-62f267aa-a3c2-3ad5-ae98-87e14e53ccf3",
+      "rqIds" : [ "RQ-62f267aa-a3c2-3ad5-ae98-87e14e53ccf3" ],
+      "issueIds" : [ "AI-1e92581b-1b84-376c-aa36-aac5cabaa4e1" ],
+      "type" : "NORMATIVE",
+      "status" : "VERIFIED",
+      "textAnchor" : "借款人应当按照约定的期限返还借款。对借款期限没有约定或者约定不明确，依据本法第五百一十条的规定仍不能确定的，借款人可以随时返还；贷款人可以催告借款人在合理期限内返还。"
+    } ],
+    "issueConclusions" : [ {
+      "id" : "IC-81718a83-52b6-35f7-b9df-d9fb8b8f7bee",
+      "issueId" : "AI-5d586320-81e3-3616-942e-0bf433866268",
+      "supportingElementIds" : [ ],
+      "adverseElementIds" : [ "AE-7db668c8-95d4-34fc-8cb1-758d979061c6" ],
+      "authorityRefs" : [ "H-CONTRACT-3" ],
+      "counterAuthorityRefs" : [ "H-CONTRACT-3" ],
+      "evidenceGapIds" : [ "AE-7db668c8-95d4-34fc-8cb1-758d979061c6" ],
+      "conditions" : [ ],
+      "type" : "ADVERSE"
+    }, {
+      "id" : "IC-5bb98e9c-4cde-37d1-8e5b-5399e4b6c9e2",
+      "issueId" : "AI-6a008d9e-b602-3001-91c4-44b296ef94bf",
+      "supportingElementIds" : [ ],
+      "adverseElementIds" : [ "AE-cd8c2c31-9af9-3d2a-8063-b0765579ffdc" ],
+      "authorityRefs" : [ "H-CONTRACT-3" ],
+      "counterAuthorityRefs" : [ "H-CONTRACT-3" ],
+      "evidenceGapIds" : [ "AE-cd8c2c31-9af9-3d2a-8063-b0765579ffdc" ],
+      "conditions" : [ ],
+      "type" : "ADVERSE"
+    }, {
+      "id" : "IC-e2000110-62bb-39d0-8c9e-6ae16d25d64c",
+      "issueId" : "AI-8c0c16b4-6666-3a33-bab4-1602ce024077",
+      "supportingElementIds" : [ ],
+      "adverseElementIds" : [ "AE-917246d4-76ff-3a44-aa6a-746b6a387052" ],
+      "authorityRefs" : [ "H-CONTRACT-3" ],
+      "counterAuthorityRefs" : [ "H-CONTRACT-3" ],
+      "evidenceGapIds" : [ "AE-917246d4-76ff-3a44-aa6a-746b6a387052" ],
+      "conditions" : [ ],
+      "type" : "ADVERSE"
+    }, {
+      "id" : "IC-0b047f59-bf8b-34ed-81ac-6cd597d43a76",
+      "issueId" : "AI-df06bc0f-4396-3991-b782-f02d9f9caaf3",
+      "supportingElementIds" : [ ],
+      "adverseElementIds" : [ "AE-3119bb22-0b68-353b-986f-85623d077153" ],
+      "authorityRefs" : [ "H-CONTRACT-3" ],
+      "counterAuthorityRefs" : [ "H-CONTRACT-3" ],
+      "evidenceGapIds" : [ "AE-3119bb22-0b68-353b-986f-85623d077153" ],
+      "conditions" : [ ],
+      "type" : "ADVERSE"
+    }, {
+      "id" : "IC-7f88a475-706c-3da0-b2b5-76dd3ab9e36f",
+      "issueId" : "AI-4a54c174-bd1f-3bed-ad0f-c4269f54a83a",
+      "supportingElementIds" : [ ],
+      "adverseElementIds" : [ "AE-2b4ef7a2-60ea-38cd-a9ab-dde39996ea6c" ],
+      "authorityRefs" : [ "H-CONTRACT-3" ],
+      "counterAuthorityRefs" : [ "H-CONTRACT-3" ],
+      "evidenceGapIds" : [ "AE-2b4ef7a2-60ea-38cd-a9ab-dde39996ea6c" ],
+      "conditions" : [ ],
+      "type" : "ADVERSE"
+    }, {
+      "id" : "IC-0b67da33-7a58-3dd8-820d-32b417841671",
+      "issueId" : "AI-201ce114-f913-3af6-b07d-2ab5161b18fa",
+      "supportingElementIds" : [ ],
+      "adverseElementIds" : [ "AE-24d1ff34-b858-3d19-9425-9987a438b124" ],
+      "authorityRefs" : [ "H-CONTRACT-3" ],
+      "counterAuthorityRefs" : [ "H-CONTRACT-3" ],
+      "evidenceGapIds" : [ "AE-24d1ff34-b858-3d19-9425-9987a438b124" ],
+      "conditions" : [ ],
+      "type" : "ADVERSE"
+    }, {
+      "id" : "IC-ae1cf16e-6ff8-325c-994f-abbc4fbd1c8a",
+      "issueId" : "AI-550895b0-fb83-3e54-ac2b-8fb0a890b4ea",
+      "supportingElementIds" : [ ],
+      "adverseElementIds" : [ "AE-ea5803ee-67c4-31dc-8b60-1cd0415870eb" ],
+      "authorityRefs" : [ "H-CONTRACT-3" ],
+      "counterAuthorityRefs" : [ "H-CONTRACT-3" ],
+      "evidenceGapIds" : [ "AE-ea5803ee-67c4-31dc-8b60-1cd0415870eb" ],
+      "conditions" : [ ],
+      "type" : "ADVERSE"
+    }, {
+      "id" : "IC-56853d1c-a7de-33e4-99ec-682b2e3709f6",
+      "issueId" : "AI-020e6900-6dc3-34c3-8743-136a3e80bc1c",
+      "supportingElementIds" : [ ],
+      "adverseElementIds" : [ "AE-8d579a33-77ab-31ae-9bc9-6003ceeb4177" ],
+      "authorityRefs" : [ "H-CONTRACT-3" ],
+      "counterAuthorityRefs" : [ "H-CONTRACT-3" ],
+      "evidenceGapIds" : [ "AE-8d579a33-77ab-31ae-9bc9-6003ceeb4177" ],
+      "conditions" : [ ],
+      "type" : "ADVERSE"
+    }, {
+      "id" : "IC-9f43ce98-6b4e-32ad-bc33-6386ff6a373c",
+      "issueId" : "AI-61f500b8-e4ca-3dbf-bf9d-ac6dc969b588",
+      "supportingElementIds" : [ ],
+      "adverseElementIds" : [ "AE-40b6f47b-ab8d-3277-9482-4a8f24ac856d" ],
+      "authorityRefs" : [ "H-CONTRACT-3" ],
+      "counterAuthorityRefs" : [ "H-CONTRACT-3" ],
+      "evidenceGapIds" : [ "AE-40b6f47b-ab8d-3277-9482-4a8f24ac856d" ],
+      "conditions" : [ ],
+      "type" : "ADVERSE"
+    }, {
+      "id" : "IC-21c34840-7192-39a2-b513-214a10a1f8f6",
+      "issueId" : "AI-f0c18d8f-a0a0-3b17-af0d-c930a7808445",
+      "supportingElementIds" : [ ],
+      "adverseElementIds" : [ "AE-7db47e8c-4580-3639-b037-99b27221c90f" ],
+      "authorityRefs" : [ "H-CONTRACT-3" ],
+      "counterAuthorityRefs" : [ "H-CONTRACT-3" ],
+      "evidenceGapIds" : [ "AE-7db47e8c-4580-3639-b037-99b27221c90f" ],
+      "conditions" : [ ],
+      "type" : "ADVERSE"
+    }, {
+      "id" : "IC-ae40a0cb-d82e-3f13-b1b3-d0329aee3b07",
+      "issueId" : "AI-36acac1b-2d8a-3842-bebc-d94a673c12aa",
+      "supportingElementIds" : [ ],
+      "adverseElementIds" : [ "AE-0913953e-8a75-3174-a780-8f792d448b4f" ],
+      "authorityRefs" : [ "H-CONTRACT-3" ],
+      "counterAuthorityRefs" : [ "H-CONTRACT-3" ],
+      "evidenceGapIds" : [ "AE-0913953e-8a75-3174-a780-8f792d448b4f" ],
+      "conditions" : [ ],
+      "type" : "ADVERSE"
+    }, {
+      "id" : "IC-dd72e8d3-914d-3ae5-96da-18f09abc1aca",
+      "issueId" : "AI-1e92581b-1b84-376c-aa36-aac5cabaa4e1",
+      "supportingElementIds" : [ ],
+      "adverseElementIds" : [ "AE-22b00d76-9866-361d-b7f8-c75c18dbe911" ],
+      "authorityRefs" : [ "H-CONTRACT-3" ],
+      "counterAuthorityRefs" : [ ],
+      "evidenceGapIds" : [ "AE-22b00d76-9866-361d-b7f8-c75c18dbe911" ],
+      "conditions" : [ ],
+      "type" : "ADVERSE"
+    } ],
+    "evidenceGaps" : [ {
+      "id" : "contract-dispute-3:1:evidence:AP-e32a7583-c5eb-33ae-8efe-cb4f700c822b",
+      "propositionId" : "AP-e32a7583-c5eb-33ae-8efe-cb4f700c822b",
+      "elementIds" : [ ],
+      "gap" : "无关联要件：需先修复 proposition-element 关联",
+      "action" : "修复命题与要件关联后再制定补证动作",
+      "priority" : "CRITICAL"
+    }, {
+      "id" : "contract-dispute-3:1:evidence:AP-af1d122e-7a81-33e3-95e4-38f69ffc8388",
+      "propositionId" : "AP-af1d122e-7a81-33e3-95e4-38f69ffc8388",
+      "elementIds" : [ ],
+      "gap" : "无关联要件：需先修复 proposition-element 关联",
+      "action" : "修复命题与要件关联后再制定补证动作",
+      "priority" : "CRITICAL"
+    }, {
+      "id" : "contract-dispute-3:1:evidence:AP-29d8ef76-b79c-3515-bec3-fcae3c70e594",
+      "propositionId" : "AP-29d8ef76-b79c-3515-bec3-fcae3c70e594",
+      "elementIds" : [ ],
+      "gap" : "无关联要件：需先修复 proposition-element 关联",
+      "action" : "修复命题与要件关联后再制定补证动作",
+      "priority" : "CRITICAL"
+    }, {
+      "id" : "contract-dispute-3:1:evidence:AP-4bfff5b0-631e-3ed5-a6d3-ede4bbd9147e",
+      "propositionId" : "AP-4bfff5b0-631e-3ed5-a6d3-ede4bbd9147e",
+      "elementIds" : [ ],
+      "gap" : "无关联要件：需先修复 proposition-element 关联",
+      "action" : "修复命题与要件关联后再制定补证动作",
+      "priority" : "CRITICAL"
+    } ],
+    "p11Blockers" : [ "P11_TAB_STATUS_MISSING", "P11_DANGLING_CANONICAL_REF", "COUNTERFACTUAL_SOLE_AUTHORITY_NOT_DOWNGRADED", "P11_AUTHORITY_TOPOLOGY_INVALID" ]
+  }
+}

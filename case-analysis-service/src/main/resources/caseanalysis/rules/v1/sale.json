@@ -1,0 +1,12 @@
+{
+  "code":"SALE","version":"1.1.0","elements":[
+    {"domain":"CONTRACT","scenarioCode":"SALE","elementCode":"SALE_SUBJECT","name":"买卖标的","importance":"HIGH","supportKeywords":["买卖标的","货物名称","设备型号"],"semanticTypes":["SALE_SUBJECT"],"missingQuestion":"请补充买卖标的名称、规格与范围。"},
+    {"domain":"CONTRACT","scenarioCode":"SALE","elementCode":"SALE_QUANTITY_QUALITY","name":"数量与质量标准","importance":"HIGH","supportKeywords":["数量约定","质量标准","技术标准"],"semanticTypes":["SALE_QUANTITY_QUALITY"],"missingQuestion":"请补充货物数量、规格及质量标准。"},
+    {"domain":"CONTRACT","scenarioCode":"SALE","elementCode":"SALE_PRICE","name":"价款与结算","importance":"HIGH","supportKeywords":["合同价款","结算价款","单价"],"semanticTypes":["SALE_PRICE","AMOUNT"],"missingQuestion":"请补充价款、计价方式及结算依据。"},
+    {"domain":"CONTRACT","scenarioCode":"SALE","elementCode":"GOODS_DELIVERY","name":"货物交付","importance":"CRITICAL","supportKeywords":["交付","签收"],"semanticTypes":["DELIVERY"],"missingQuestion":"请补充货物实际交付时间、内容及签收依据。"},
+    {"domain":"CONTRACT","scenarioCode":"SALE","elementCode":"INSPECTION_ACCEPTANCE","name":"检验与验收","importance":"CRITICAL","supportKeywords":["验收","检验"],"semanticTypes":["ACCEPTANCE"],"missingQuestion":"请补充检验标准、验收过程及实际结果。"},
+    {"domain":"CONTRACT","scenarioCode":"SALE","elementCode":"RISK_TRANSFER","name":"风险转移","importance":"MEDIUM","supportKeywords":["风险转移","毁损灭失风险","交付时转移"],"semanticTypes":["RISK_TRANSFER"],"missingQuestion":"请补充风险转移时间及货物毁损灭失事实。"},
+    {"domain":"CONTRACT","scenarioCode":"SALE","elementCode":"TITLE_TRANSFER","name":"所有权转移","importance":"MEDIUM","supportKeywords":["所有权转移","保留所有权","产权登记"],"semanticTypes":["TITLE_TRANSFER"],"missingQuestion":"请补充所有权转移或保留所有权约定。"},
+    {"domain":"CONTRACT","scenarioCode":"SALE","elementCode":"QUALITY_OBJECTION_WARRANTY","name":"质量异议与质保","importance":"HIGH","supportKeywords":["质量异议","质保期","维修更换","货物存在缺陷"],"semanticTypes":["GOODS_QUALITY"],"missingQuestion":"请补充质量异议时间、质保范围及处理结果。"}
+  ]
+}

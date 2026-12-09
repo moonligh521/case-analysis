@@ -1,0 +1,30 @@
+{
+  "caseId": "contract-dispute-2",
+  "materialCompleteness": 0.35,
+  "fields": [
+    {
+      "fieldType": "AMOUNT",
+      "normalizedValue": "1280000",
+      "pageNo": 1,
+      "fileName": "采购合同.pdf",
+      "mustLocate": true,
+      "presentInMaterial": true
+    },
+    {
+      "fieldType": "PARTY_NAME",
+      "normalizedValue": "酒泉某商贸有限公司",
+      "pageNo": 1,
+      "fileName": "采购合同.pdf",
+      "mustLocate": true,
+      "presentInMaterial": true
+    },
+    {
+      "fieldType": "PAYMENT_FLOW",
+      "presentInMaterial": false
+    },
+    {
+      "fieldType": "INVOICE",
+      "presentInMaterial": false
+    }
+  ]
+}

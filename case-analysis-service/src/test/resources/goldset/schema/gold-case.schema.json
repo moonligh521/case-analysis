@@ -1,0 +1,231 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Standalone Case Analysis Gold Case",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "caseId", "domain", "scenarioCodes", "input", "executionFixture", "expected"],
+  "properties": {
+    "schemaVersion": { "const": "1.0" },
+    "caseId": { "$ref": "#/definitions/id" },
+    "domain": { "enum": ["CONTRACT", "TORT", "MIXED"] },
+    "scenarioCodes": { "type": "array", "minItems": 0, "uniqueItems": true, "items": { "$ref": "#/definitions/code" } },
+    "input": {
+      "type": "object", "additionalProperties": false,
+      "required": ["summary", "analysisFocus", "ourRole", "goal", "confirmedOcr"],
+      "properties": {
+        "summary": { "$ref": "#/definitions/text" },
+        "analysisFocus": { "$ref": "#/definitions/text" },
+        "ourRole": { "$ref": "#/definitions/text" },
+        "goal": { "$ref": "#/definitions/text" },
+        "confirmedOcr": {
+          "type": "array", "minItems": 1,
+          "items": {
+            "type": "object", "additionalProperties": false,
+            "required": ["materialId", "fileName", "pages"],
+            "properties": {
+              "materialId": { "$ref": "#/definitions/id" },
+              "fileName": { "$ref": "#/definitions/text" },
+              "pages": {
+                "type": "array", "minItems": 1,
+                "items": {
+                  "type": "object", "additionalProperties": false,
+                  "required": ["pageNo", "text", "status"],
+                  "properties": {
+                    "pageNo": { "type": "integer", "minimum": 1 },
+                    "text": { "$ref": "#/definitions/text" },
+                    "status": { "enum": ["SUCCESS", "UNREADABLE", "FAILED"] }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "executionFixture": {
+      "type": "object", "additionalProperties": false,
+      "required": ["authorityHits", "p11Mutations"],
+      "properties": {
+        "p11Mutations": {
+          "type": "array", "uniqueItems": true,
+          "items": { "enum": ["DROP_CONCLUSION_AUTHORITY_TOPOLOGY"] }
+        },
+        "authorityHits": {
+          "type": "array", "minItems": 1,
+          "items": {
+            "type": "object", "additionalProperties": false,
+            "required": ["retrievalHitId", "authorityType", "title", "articleOrCaseNo", "effectiveStatus", "textAnchor"],
+            "properties": {
+              "retrievalHitId": { "$ref": "#/definitions/id" },
+              "authorityType": { "enum": ["NORMATIVE", "CASE"] },
+              "title": { "$ref": "#/definitions/text" },
+              "articleOrCaseNo": { "$ref": "#/definitions/text" },
+              "effectiveStatus": { "$ref": "#/definitions/text" },
+              "textAnchor": { "$ref": "#/definitions/text" }
+            }
+          }
+        }
+      }
+    },
+    "expected": {
+      "type": "object", "additionalProperties": false,
+      "required": ["p01Status", "sourceAnchors", "p02Fields", "facts", "propositions", "elements", "issues",
+        "forbiddenIssueElementCodes", "researchQuestions", "authorities", "issueConclusions",
+        "evidenceGaps", "p11Blockers"],
+      "properties": {
+        "p01Status": { "enum": ["NOT_EVALUATED"] },
+        "sourceAnchors": { "type": "array", "minItems": 1, "items": { "$ref": "#/definitions/anchor" } },
+        "p02Fields": { "type": "array", "minItems": 1, "items": { "$ref": "#/definitions/p02Field" } },
+        "facts": { "type": "array", "minItems": 1, "items": { "$ref": "#/definitions/fact" } },
+        "propositions": { "type": "array", "minItems": 1, "items": { "$ref": "#/definitions/proposition" } },
+        "elements": { "type": "array", "minItems": 1, "items": { "$ref": "#/definitions/element" } },
+        "issues": { "type": "array", "minItems": 1, "items": { "$ref": "#/definitions/issue" } },
+        "forbiddenIssueElementCodes": { "$ref": "#/definitions/nonEmptyCodes" },
+        "researchQuestions": { "type": "array", "minItems": 1, "items": { "$ref": "#/definitions/rq" } },
+        "authorities": { "type": "array", "minItems": 1, "items": { "$ref": "#/definitions/authority" } },
+        "issueConclusions": { "type": "array", "minItems": 1, "items": { "$ref": "#/definitions/conclusion" } },
+        "evidenceGaps": { "type": "array", "minItems": 1, "items": { "$ref": "#/definitions/gap" } },
+        "p11Blockers": { "type": "array", "minItems": 1, "uniqueItems": true,
+          "items": { "$ref": "#/definitions/code" } }
+      }
+    }
+  },
+  "definitions": {
+    "id": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$" },
+    "code": { "type": "string", "pattern": "^[A-Z][A-Z0-9_]{0,63}$" },
+    "text": { "type": "string", "minLength": 1, "maxLength": 4000 },
+    "nonEmptyIds": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "$ref": "#/definitions/id" } },
+    "ids": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/definitions/id" } },
+    "nonEmptyCodes": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "$ref": "#/definitions/code" } },
+    "anchor": {
+      "type": "object", "additionalProperties": false,
+      "required": ["anchorId", "materialId", "fileName", "pageNo", "quote"],
+      "properties": {
+        "anchorId": { "$ref": "#/definitions/id" },
+        "materialId": { "$ref": "#/definitions/id" },
+        "fileName": { "$ref": "#/definitions/text" },
+        "pageNo": { "type": "integer", "minimum": 1 },
+        "quote": { "$ref": "#/definitions/text" }
+      }
+    },
+    "p02Field": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "fieldType", "normalizedValue", "pageNo", "fileName", "mustLocate", "presentInMaterial"],
+      "properties": {
+        "id": { "$ref": "#/definitions/id" },
+        "fieldType": { "enum": ["AMOUNT", "PARTY_NAME", "DATE", "CONTRACT_NO", "PAYMENT_FLOW", "INVOICE"] },
+        "normalizedValue": { "$ref": "#/definitions/text" },
+        "pageNo": { "type": "integer", "minimum": 1 },
+        "fileName": { "$ref": "#/definitions/text" },
+        "mustLocate": { "type": "boolean" },
+        "presentInMaterial": { "const": true }
+      }
+    },
+    "fact": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "sessionId", "subject", "predicate", "object", "time", "amount", "unit", "status", "revision", "state", "anchorIds"],
+      "properties": {
+        "id": { "$ref": "#/definitions/id" },
+        "sessionId": { "$ref": "#/definitions/id" },
+        "subject": { "$ref": "#/definitions/text" },
+        "predicate": { "$ref": "#/definitions/code" },
+        "object": { "$ref": "#/definitions/text" },
+        "time": { "type": ["string", "null"] },
+        "amount": { "type": ["number", "null"] },
+        "unit": { "type": ["string", "null"] },
+        "status": { "enum": ["CLAIMED", "PENDING_VERIFY", "PROVEN", "REJECTED", "CONFLICTING", "INFERRED", "LAWYER_CONFIRMED"] },
+        "revision": { "$ref": "#/definitions/id" },
+        "state": { "enum": ["MATERIAL_PROVEN", "USER_STATED", "LAWYER_CONFIRMED", "CONTESTED", "INFERRED", "MISSING"] },
+        "anchorIds": { "$ref": "#/definitions/nonEmptyIds" },
+        "derivedFromFactIds": { "$ref": "#/definitions/nonEmptyIds" }
+      }
+    },
+    "proposition": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "state", "supportingFactIds", "adverseFactIds", "evidenceIds"],
+      "properties": {
+        "id": { "$ref": "#/definitions/id" },
+        "state": { "enum": ["SUPPORTED", "PARTIALLY_SUPPORTED", "CONTESTED", "UNSUPPORTED", "UNKNOWN"] },
+        "supportingFactIds": { "$ref": "#/definitions/ids" },
+        "adverseFactIds": { "$ref": "#/definitions/ids" },
+        "evidenceIds": { "$ref": "#/definitions/ids" }
+      }
+    },
+    "element": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "code", "state", "propositionIds", "supportingFactIds", "adverseFactIds",
+        "contestedFactIds", "evidenceIds"],
+      "properties": {
+        "id": { "$ref": "#/definitions/id" },
+        "code": { "$ref": "#/definitions/code" },
+        "state": { "enum": ["SUPPORTED", "PARTIALLY_SUPPORTED", "CONTESTED", "UNSUPPORTED", "UNKNOWN"] },
+        "propositionIds": { "$ref": "#/definitions/ids" },
+        "supportingFactIds": { "$ref": "#/definitions/ids" },
+        "adverseFactIds": { "$ref": "#/definitions/ids" },
+        "contestedFactIds": { "$ref": "#/definitions/ids" },
+        "evidenceIds": { "$ref": "#/definitions/ids" }
+      }
+    },
+    "issue": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "elementIds", "elementCodes", "status", "required"],
+      "properties": {
+        "id": { "$ref": "#/definitions/id" },
+        "elementIds": { "$ref": "#/definitions/nonEmptyIds" },
+        "elementCodes": { "$ref": "#/definitions/nonEmptyCodes" },
+        "status": { "enum": ["ACTIVE", "INACTIVE", "STALE"] },
+        "required": { "const": true }
+      }
+    },
+    "rq": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "issueIds", "type", "coverageStatus"],
+      "properties": {
+        "id": { "$ref": "#/definitions/id" },
+        "issueIds": { "$ref": "#/definitions/nonEmptyIds" },
+        "type": { "enum": ["PRIMARY", "COUNTER", "EXCEPTION", "PROCEDURAL"] },
+        "coverageStatus": { "enum": ["COMPLETE", "PARTIAL", "CRITICAL_GAP", "NO_AUTHORITY"] }
+      }
+    },
+    "authority": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "rqIds", "issueIds", "type", "status", "textAnchor"],
+      "properties": {
+        "id": { "$ref": "#/definitions/id" },
+        "rqIds": { "$ref": "#/definitions/nonEmptyIds" },
+        "issueIds": { "$ref": "#/definitions/nonEmptyIds" },
+        "type": { "enum": ["NORMATIVE", "CASE"] },
+        "status": { "enum": ["VERIFIED", "UNRESOLVED", "INVALID"] },
+        "textAnchor": { "$ref": "#/definitions/text" }
+      }
+    },
+    "conclusion": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "issueId", "supportingElementIds", "adverseElementIds",
+        "authorityRefs", "counterAuthorityRefs", "evidenceGapIds", "conditions", "type"],
+      "properties": {
+        "id": { "$ref": "#/definitions/id" },
+        "issueId": { "$ref": "#/definitions/id" },
+        "supportingElementIds": { "$ref": "#/definitions/ids" },
+        "adverseElementIds": { "$ref": "#/definitions/ids" },
+        "authorityRefs": { "$ref": "#/definitions/nonEmptyIds" },
+        "counterAuthorityRefs": { "$ref": "#/definitions/ids" },
+        "evidenceGapIds": { "$ref": "#/definitions/ids" },
+        "conditions": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/definitions/text" } },
+        "type": { "enum": ["SUPPORTIVE", "ADVERSE", "CONDITIONAL", "UNDETERMINED"] }
+      }
+    },
+    "gap": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "propositionId", "elementIds", "gap", "action", "priority"],
+      "properties": {
+        "id": { "$ref": "#/definitions/id" },
+        "propositionId": { "$ref": "#/definitions/id" },
+        "elementIds": { "$ref": "#/definitions/ids" },
+        "gap": { "$ref": "#/definitions/text" },
+        "action": { "$ref": "#/definitions/text" },
+        "priority": { "enum": ["CRITICAL", "HIGH", "MEDIUM", "LOW"] }
+      }
+    }
+  }
+}

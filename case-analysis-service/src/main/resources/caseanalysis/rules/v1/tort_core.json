@@ -1,0 +1,16 @@
+{
+  "code":"TORT_CORE","version":"1.1.0","elements":[
+    {"domain":"TORT","scenarioCode":"CORE","elementCode":"PROTECTED_INTEREST","name":"受保护权益","importance":"CRITICAL","supportKeywords":["生命权","身体权","健康权","财产权","隐私权","名誉权"],"semanticTypes":["PROTECTED_INTEREST"],"missingQuestion":"请补充受侵害的具体民事权益。"},
+    {"domain":"TORT","scenarioCode":"CORE","elementCode":"TORT_ACT","name":"侵害行为","importance":"CRITICAL","supportKeywords":["实施侵害","碰撞","殴打","泄漏","发布侵权内容"],"semanticTypes":["TORT_ACT"],"missingQuestion":"请补充被主张侵害行为的时间、地点与经过。"},
+    {"domain":"TORT","scenarioCode":"CORE","elementCode":"RESPONSIBLE_PARTY","name":"责任主体","importance":"CRITICAL","supportKeywords":["责任主体","行为人系","管理人为","用人单位为","生产者为"],"semanticTypes":["RESPONSIBLE_PARTY"],"missingQuestion":"请补充责任主体身份及其与行为人的法律关系。"},
+    {"domain":"TORT","scenarioCode":"CORE","elementCode":"ATTRIBUTION_BASIS","name":"归责基础","importance":"CRITICAL","supportKeywords":["过错责任","无过错责任","过错推定","高度危险责任"],"semanticTypes":["ATTRIBUTION_BASIS"],"missingQuestion":"请补充主张适用的归责原则及其基础事实。"},
+    {"domain":"TORT","scenarioCode":"CORE","elementCode":"FAULT","name":"过错","importance":"HIGH","supportKeywords":["存在过错","违反注意义务","故意侵害","重大过失"],"semanticTypes":["FAULT"],"missingQuestion":"请补充故意、过失或违反注意义务的事实。"},
+    {"domain":"TORT","scenarioCode":"CORE","elementCode":"DAMAGE","name":"损害结果","importance":"CRITICAL","supportKeywords":["受伤","死亡","财产损失","名誉受损","隐私泄露"],"semanticTypes":["DAMAGE"],"missingQuestion":"请补充损害结果及对应证据。"},
+    {"domain":"TORT","scenarioCode":"CORE","elementCode":"CAUSATION","name":"因果关系","importance":"CRITICAL","supportKeywords":["因果鉴定","鉴定认为系","直接导致","因该行为造成"],"semanticTypes":["CAUSATION"],"missingQuestion":"请补充侵害行为与损害之间的因果证据或鉴定依据。"},
+    {"domain":"TORT","scenarioCode":"CORE","elementCode":"JOINT_VICARIOUS_LIABILITY","name":"共同或替代责任","importance":"HIGH","supportKeywords":["共同侵权","帮助侵权","雇员执行工作任务","替代责任","连带责任"],"semanticTypes":["JOINT_VICARIOUS_LIABILITY"],"missingQuestion":"请补充共同侵权、用工关系或替代责任基础事实。"},
+    {"domain":"TORT","scenarioCode":"CORE","elementCode":"MITIGATION_EXEMPTION","name":"减责与免责","importance":"HIGH","supportKeywords":["受害人过错","第三人原因","不可抗力","自甘风险","正当防卫"],"semanticTypes":["MITIGATION_EXEMPTION"],"missingQuestion":"请补充减责、免责或受害人过错相关事实。"},
+    {"domain":"TORT","scenarioCode":"CORE","elementCode":"LOSS_ITEMS","name":"损失项目","importance":"HIGH","supportKeywords":["医疗费","误工费","护理费","维修费","财产损失项目"],"semanticTypes":["LOSS_ITEMS"],"missingQuestion":"请补充各损失项目及对应凭证。"},
+    {"domain":"TORT","scenarioCode":"CORE","elementCode":"COMPENSATION_SCOPE","name":"赔偿范围","importance":"HIGH","supportKeywords":["赔偿范围","伤残赔偿","精神损害抚慰金","合理费用"],"semanticTypes":["COMPENSATION_SCOPE"],"missingQuestion":"请补充赔偿范围、计算期间及法定调整事项。"},
+    {"domain":"TORT","scenarioCode":"CORE","elementCode":"TORT_LIMITATION","name":"侵权时效","importance":"MEDIUM","supportKeywords":["知道受损日期","事故发生日期","起诉日期","时效中断"],"semanticTypes":["TORT_LIMITATION"],"missingQuestion":"请补充损害发生、知悉责任人及权利主张时间。"}
+  ]
+}

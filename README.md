@@ -14,7 +14,9 @@
 
 ## 状态
 
-当前提交的是仓库骨架和社区文件。包名、目录和文档已经按开源仓库放好，业务代码和构建文件尚未写入。下面的功能范围是这个仓库要完成的事，还不是已经可运行的能力。
+版本 **1.0.0**，与 `report-interpreter`、`moonligh-platform` 对齐：JDK 21、Spring Boot 4.1.1、`platform-bom` 1.0.0。
+
+业务代码在 `case-analysis-api` 与 `case-analysis-service`。运行底座（契约、执行、工具、质量、评测、治理）在 `moonligh-platform` 的 `platform-runtime-*`，版本同为 1.0.0。模型、OCR、向量、Redis、MQ 使用已有的 platform 模块，不在本仓再写一套。文书起草、合同审核和数字分身不在本仓。
 
 ## 功能范围
 
@@ -27,28 +29,27 @@
 
 ## 技术选择
 
-五个仓库使用同一套运行时，模型接入使用 Spring AI。
+五个仓库使用同一套运行时。本仓版本 **1.0.0**，依赖 `platform-bom` **1.0.0**，模型接入使用 Spring AI。
 
 - JDK 21
 - Spring Boot 4.1.1
 - Spring AI 2.0.1
 - MySQL 8.0.46
 - Redis 8.2.10
-- RocketMQ 5.5.1，Java 客户端使用 rocketmq-spring 2.3.6
+- RocketMQ 5.5.1，Java 客户端使用 rocketmq-spring 2.3.6（版本由 `platform-bom` 管理）
 
 在本仓库中，Spring AI 负责分阶段生成、检索后的上下文和引用核对。MySQL 按版本保存阶段结果和报告。Redis 保存进行中的确认状态。风险提示和证据链在独立线程池里并行生成。
 
-源码目录按 Maven 标准布局预留。构建文件会和第一批可运行代码一起提交。
+构建从仓库根目录执行 `mvn -B verify`。正式 SQL 放在 `case-analysis-service` 的 `src/main/resources/mapper`。
 
 ## 目录
 
 ```text
-src/main/java/com/moonligh/caseanalysis/
-src/main/resources/
-src/test/java/com/moonligh/caseanalysis/
+case-analysis-api/        对外契约
+case-analysis-service/    控制器、用例、领域、基础设施、启动入口
 ```
 
-Java 包名是 `com.moonligh.caseanalysis`。
+Java 包名是 `com.moonligh.caseanalysis`。运行底座包名是 `com.moonligh.consult.framework.runtime`，放在 `moonligh-platform`。
 
 ## 数据
 

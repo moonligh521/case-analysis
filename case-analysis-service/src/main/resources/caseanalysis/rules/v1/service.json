@@ -1,0 +1,11 @@
+{
+  "code":"SERVICE","version":"1.1.0","elements":[
+    {"domain":"CONTRACT","scenarioCode":"SERVICE","elementCode":"SERVICE_SCOPE","name":"服务范围","importance":"CRITICAL","supportKeywords":["服务范围","服务内容","工作范围"],"semanticTypes":["SERVICE_SCOPE"],"missingQuestion":"请补充约定的服务范围与具体交付物。"},
+    {"domain":"CONTRACT","scenarioCode":"SERVICE","elementCode":"SERVICE_STANDARD","name":"服务标准","importance":"HIGH","supportKeywords":["服务标准","质量标准","考核标准"],"semanticTypes":["SERVICE_STANDARD"],"missingQuestion":"请补充服务质量、考核及完成标准。"},
+    {"domain":"CONTRACT","scenarioCode":"SERVICE","elementCode":"SERVICE_PERFORMANCE","name":"服务履行","importance":"CRITICAL","supportKeywords":["服务已经完成","完成服务","提交服务成果"],"semanticTypes":["SERVICE_PERFORMANCE"],"missingQuestion":"请补充服务实际履行过程、时间及成果。"},
+    {"domain":"CONTRACT","scenarioCode":"SERVICE","elementCode":"SERVICE_ACCEPTANCE","name":"成果确认与验收","importance":"HIGH","supportKeywords":["成果已经确认","服务验收合格","成果验收完成"],"semanticTypes":["SERVICE_ACCEPTANCE"],"missingQuestion":"请补充服务成果确认、验收及异议记录。"},
+    {"domain":"CONTRACT","scenarioCode":"SERVICE","elementCode":"SERVICE_FEE_TRIGGER","name":"服务费触发与结算","importance":"CRITICAL","supportKeywords":["服务费到期","结算条件已经成就","付款节点已经到期"],"semanticTypes":["SERVICE_FEE_TRIGGER"],"missingQuestion":"请补充服务费计算、付款条件成就及到期依据。"},
+    {"domain":"CONTRACT","scenarioCode":"SERVICE","elementCode":"COOPERATION_OBLIGATION","name":"协作义务","importance":"MEDIUM","supportKeywords":["协作义务","提供资料","配合验收"],"semanticTypes":["COOPERATION_OBLIGATION"],"missingQuestion":"请补充委托方配合、资料提供及前置条件履行情况。"},
+    {"domain":"CONTRACT","scenarioCode":"SERVICE","elementCode":"DATA_IP_CONFIDENTIALITY","name":"数据知识产权与保密","importance":"MEDIUM","supportKeywords":["知识产权","数据交付","保密义务","成果权属"],"semanticTypes":["DATA_IP_CONFIDENTIALITY"],"missingQuestion":"请补充数据、成果权属及保密义务约定。"}
+  ]
+}

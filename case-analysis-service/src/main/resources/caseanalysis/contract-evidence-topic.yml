@@ -1,0 +1,25 @@
+PAYMENT_CONDITION:
+  includeAny: [付款, 支付, 结算, 进度款, 预付款, 尾款]
+  requireAny: [条件, 期限, 发票, 审批, 回款, 到期]
+PAYMENT_AMOUNT_AND_FLOW:
+  includeAny: [银行流水, 付款凭证, 已付, 核销, 对账, 已付款, 流水]
+  excludeOnly: [合同金额, 合同总价]
+ACCEPTANCE_AND_COMPLETION:
+  includeAny: [验收, 竣工, 交付, 签收, 成果确认, 测试, 终验, 到货]
+QUALITY_AND_WARRANTY:
+  includeAny: [质保, 保修, 整改, 缺陷, 返修, 质量异议, 复验]
+BREACH_AND_NOTICE:
+  includeAny: [违约金, 逾期, 催告, 解除, 违约通知, 书面通知, 资金占用损失, 利息]
+  excludeOnly: [欠款, 尚欠, 欠付]
+PROCEDURAL_METADATA:
+  includeAny: [承办法院, 法院填写, 承办法官, 法官填写, 案号, 审判长, 书记员, 开庭, 审级]
+CONTRACT_FORMATION:
+  includeAny: [签订, 订立, 盖章, 合同成立]
+SUBJECT_AND_SCOPE:
+  includeAny: [标的, 采购, 项目名称, 设备清单]
+PRICE_AND_SETTLEMENT:
+  includeAny: [合同总价, 价款, 货款, 金额]
+PERFORMANCE_AND_DELIVERY:
+  includeAny: [履行, 供货, 安装, 调试, 培训]
+OTHER:
+  includeAny: []

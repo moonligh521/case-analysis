@@ -10,6 +10,7 @@ out/
 # Logs and local env
 *.log
 logs/
+config/application-local.yml
 .env
 .env.*
 !.env.example

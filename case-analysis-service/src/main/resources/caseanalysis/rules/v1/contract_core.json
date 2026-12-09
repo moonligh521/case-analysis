@@ -1,0 +1,16 @@
+{
+  "code":"CONTRACT_CORE","version":"1.1.0","elements":[
+    {"domain":"CONTRACT","scenarioCode":"CORE","elementCode":"CONTRACT_RELATION","name":"主体与合同关系","importance":"CRITICAL","supportKeywords":["合同关系","合同主体","甲方与乙方"],"semanticTypes":["CONTRACT_RELATION"],"missingQuestion":"请补充各方主体身份及合同关系依据。"},
+    {"domain":"CONTRACT","scenarioCode":"CORE","elementCode":"FORMATION","name":"合同成立","importance":"CRITICAL","supportKeywords":["合同成立","签订合同","双方签订","签字盖章"],"semanticTypes":["FORMATION","CONTRACT_FORMATION"],"missingQuestion":"请补充要约、承诺或签署成立事实。"},
+    {"domain":"CONTRACT","scenarioCode":"CORE","elementCode":"VALIDITY","name":"合同效力","importance":"HIGH","supportKeywords":["合同有效","效力确认","生效条件已成就"],"semanticTypes":["VALIDITY"],"missingQuestion":"请补充合同生效条件及无效、撤销等效力事实。"},
+    {"domain":"CONTRACT","scenarioCode":"CORE","elementCode":"PRIMARY_OBLIGATION","name":"主要义务","importance":"CRITICAL","supportKeywords":["主要义务","应当支付","应当交付","服务内容"],"semanticTypes":["PRIMARY_OBLIGATION"],"missingQuestion":"请补充各方主要给付义务的约定内容。","matchMode":"TERM"},
+    {"domain":"CONTRACT","scenarioCode":"CORE","elementCode":"PERFORMANCE","name":"义务履行","importance":"CRITICAL","supportKeywords":["履行","交付","付款"],"semanticTypes":["PERFORMANCE","CONTRACT_PERFORMANCE"],"missingQuestion":"请补充各方实际履行时间、内容及凭证。"},
+    {"domain":"CONTRACT","scenarioCode":"CORE","elementCode":"OBLIGATION_TRIGGER","name":"义务触发与期限","importance":"CRITICAL","supportKeywords":["条件已经成就","付款义务到期","履行期限届满","应付款日期届满"],"semanticTypes":["OBLIGATION_TRIGGER","PAYMENT_DUE"],"missingQuestion":"请补充义务触发条件成就及期限届满依据。"},
+    {"domain":"CONTRACT","scenarioCode":"CORE","elementCode":"BREACH","name":"违约事实","importance":"CRITICAL","supportKeywords":["逾期未付","逾期付款","拒绝履行","未按期履行","催告后未履行"],"semanticTypes":["BREACH"],"missingQuestion":"请补充具体违约行为、履行期限及催告依据。"},
+    {"domain":"CONTRACT","scenarioCode":"CORE","elementCode":"DEFENCE_EXEMPTION","name":"抗辩与免责","importance":"HIGH","supportKeywords":["同时履行抗辩","先履行抗辩","不可抗力","免责事由","质量抗辩"],"semanticTypes":["DEFENCE_EXEMPTION"],"missingQuestion":"请补充抗辩、免责或责任减轻事由。"},
+    {"domain":"CONTRACT","scenarioCode":"CORE","elementCode":"LOSS","name":"损失事实","importance":"HIGH","supportKeywords":["实际损失","损失凭证","违约金约定","利息损失"],"semanticTypes":["LOSS","CONTRACT_DAMAGES"],"missingQuestion":"请补充损失项目、金额及计算凭证。"},
+    {"domain":"CONTRACT","scenarioCode":"CORE","elementCode":"CONTRACT_CAUSATION","name":"违约与损失因果关系","importance":"HIGH","supportKeywords":["违约直接造成","损失由违约导致","因违约产生"],"semanticTypes":["CONTRACT_CAUSATION"],"missingQuestion":"请补充违约行为与所主张损失之间的因果依据。"},
+    {"domain":"CONTRACT","scenarioCode":"CORE","elementCode":"LIABILITY_SCOPE","name":"责任范围","importance":"HIGH","supportKeywords":["责任范围","赔偿范围","违约责任约定"],"semanticTypes":["LIABILITY_SCOPE"],"missingQuestion":"请补充责任方式、范围及调整事由。"},
+    {"domain":"CONTRACT","scenarioCode":"CORE","elementCode":"LIMITATION_PROCEDURE","name":"时效与程序","importance":"MEDIUM","supportKeywords":["诉讼时效","起诉日期","仲裁条款","管辖约定","催告日期"],"semanticTypes":["LIMITATION_PROCEDURE"],"missingQuestion":"请补充权利主张时间、时效中断及管辖程序事实。"}
+  ]
+}
