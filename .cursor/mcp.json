@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "codegraph": {
+      "type": "stdio",
+      "command": "D:\\APP\\nodejs\\node_global\\codegraph.cmd",
+      "args": ["mcp"],
+      "cwd": "D:\\vita\\fangyuan\\case-analysis"
+    }
+  }
+}

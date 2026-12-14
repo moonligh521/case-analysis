@@ -27,3 +27,4 @@ config/application-local.yml
 # OS
 .DS_Store
 Thumbs.db
+.codegraph/
