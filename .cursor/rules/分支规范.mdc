@@ -1,0 +1,37 @@
+---
+description: 分支与标签命名。新建或改名分支、打标签、开 PR 时必须遵守。
+alwaysApply: true
+---
+
+# 分支规范
+
+口径与本仓 `docs/工程/分支与版本.md`（若有）、`.github/scripts/check-branch-name.sh`（若有）一致。标签和版本号里的 `V` 大写。日期为中国时区 8 位数字 `YYYYMMDD`。
+
+## 允许的名称
+
+| 种类 | 名称 | 从哪里拉出 | 合回哪里 |
+| --- | --- | --- | --- |
+| 发布线 | `master` | — | — |
+| 版本开发 | `feature-V主.次-年月日` | `master` | 经 `release-…` 合入 `master` |
+| 并行任务 | `feature-V主.次-年月日-短英文名` | 版本开发分支 | 版本开发分支 |
+| 发布冻结 | `release-V主.次-年月日` | 版本开发分支 | `master`，并合回版本线 |
+| 线上修复 | `hotfix-V主.次.修订-年月日` | `master` 上的发布标签 | `master`，并合回活跃版本线 |
+
+校验用这一条（与 CI 相同）：
+
+```text
+bash .github/scripts/check-branch-name.sh <分支名>
+```
+
+## 禁止
+
+- `feat/`、`feature/V0.1`、路径式斜杠版本名
+- 小写 `v`（如 `feature-v1.0-…`）
+- 在版本开发分支名里写修订号（修订只出现在 `hotfix-V主.次.修订-年月日`）
+- 往 `master` 直接推功能提交；功能经版本线 / release 合入后再打标签
+
+## Agent 怎么做
+
+- 使用人要新开分支、改名或开 PR 时，先按上表起名，再跑 `check-branch-name.sh`。不合规就改名，不带着错名继续。
+- 合并说明里的头分支须符合上表。模板见 `.github/PULL_REQUEST_TEMPLATE.md`。
+- 发布标签形如 `V1.0.0`。发布前把 `CHANGELOG.md` 的 `Unreleased` 归入对应标签。

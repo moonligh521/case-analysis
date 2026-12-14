@@ -1,0 +1,35 @@
+---
+description: 本机用这一份 CodeGraph 填写直接调用方。查之前先增量建图。影响面、影响范围、影响回归率都走这一条。
+alwaysApply: true
+---
+
+# 代码图
+
+结构查询只用本机这一份，不用 nvm 里的另一份，也不用 `codegraph-root`（那是别的仓库）。GitNexus 的执行流和多层影响不写入产研产物。
+
+```text
+D:\APP\nodejs\node_global\codegraph.cmd
+```
+
+库文件是本仓库的 `.codegraph/graph.db`。MCP 服务名是 `codegraph`，配置在 `.cursor/mcp.json`，工作目录是本仓库。
+
+要改已有符号、还没写代码时，总控先建图再查。建图是增量的：
+
+```text
+D:\APP\nodejs\node_global\codegraph.cmd build
+D:\APP\nodejs\node_global\codegraph.cmd fn-impact <符号> --depth 1 --file <文件>
+```
+
+深度必须写上 `--depth 1`。不加 `--no-tests`。测试类里的调用方留在结果里。返回条数少于总数时，用 offset 继续取，空页才算查完。
+
+脚本验收核对漏行时用：
+
+```text
+D:\APP\nodejs\node_global\codegraph.cmd diff-impact --depth 1
+```
+
+影响面只收深度 1 的直接调用方，再加上需求澄清里的保持项。深度大于 1 的调用只写进搜索依据，不升成「要改行为」，也不扩大回归范围。
+
+图上没有调用方时，继续查 Spring 注入、Mapper XML 和事件监听，并把命令和补查位置写进搜索依据。图把方法标成 dead 不算死代码。
+
+不建向量，不调用 `semantic_search`。不跑 `codegraph check` 代替代码审查或脚本验收。不写 `AGENTS.md`。
